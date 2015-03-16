@@ -9,7 +9,7 @@ Aby samodzielnie policzyć PWE, musimy:
 
 ## Przydatne linki:
 
-* [podsumowanie informacjio grupach danych[(http://zpd.ibe.edu.pl/doku.php?id=r_gr#podsumowanie_informacji_o_grupach_danych)
+* [podsumowanie informacjio grupach danych](http://zpd.ibe.edu.pl/doku.php?id=r_gr#podsumowanie_informacji_o_grupach_danych)
 * [indeks zmiennych w grupach danych](http://zpd.ibe.edu.pl/doku.php?id=r_zmienne)
 
 ## Funkcje, z których będziemy korzystac:
