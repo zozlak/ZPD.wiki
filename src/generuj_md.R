@@ -1,4 +1,5 @@
 library(knitr)
-for(plik in dir('.', '.Rmd')){
+pliki = dir('.', '.Rmd')
+for(plik in pliki){
   knit(plik, paste0('../', sub('.Rmd$', '.md', plik)))
 }

@@ -27,13 +27,6 @@ Zacznijmy od załadowania pakietu ZPD i połączenia się z bazą danych: ]
 
 # importujemy pakiet ZPD i nawiązujemy połączenie z bazą danych IBE
 library(ZPD)
-```
-
-```
-## /tmp/Rtmp13lV9j/filec3d73923fb3
-```
-
-```r
 src = polacz() 
 
 # do tworzenia wykresów przyda nam się biblioteka ggplot2

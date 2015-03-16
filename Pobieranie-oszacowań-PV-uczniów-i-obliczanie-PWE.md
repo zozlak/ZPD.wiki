@@ -250,6 +250,9 @@ pwe_warPol %>% select(gmina_szkoly, plec, n, q1, srednia, q3, bs)
 ```
 
 ```
+## Source: local data frame [6 x 7]
+## Groups: gmina_szkoly, plec
+## 
 ##      gmina_szkoly plec   n    q1 srednia    q3    bs
 ## 1        Domaniów    k  25 93.05   99.51 108.2 3.271
 ## 2        Domaniów    m  44 81.91   91.91 102.4 2.492
@@ -264,6 +267,9 @@ pwe_warPow %>% select(gmina_szkoly, plec, n, q1, srednia, q3, bs)
 ```
 
 ```
+## Source: local data frame [6 x 7]
+## Groups: gmina_szkoly, plec
+## 
 ##      gmina_szkoly plec   n    q1 srednia    q3     bs
 ## 1        Domaniów    k  25 93.05   99.51 108.2 3.0564
 ## 2        Domaniów    m  44 81.91   91.91 102.4 2.3315
@@ -278,6 +284,9 @@ pwe_warBrak %>% select(gmina_szkoly, plec, n, q1, srednia, q3, bs)
 ```
 
 ```
+## Source: local data frame [6 x 7]
+## Groups: gmina_szkoly, plec
+## 
 ##      gmina_szkoly plec   n    q1 srednia    q3     bs
 ## 1        Domaniów    k  25 93.05   99.51 108.2 2.4654
 ## 2        Domaniów    m  44 81.91   91.91 102.4 2.5184
@@ -301,8 +310,10 @@ agreguj_pwe(pv, 'powiat_szkoly', warPop_pol) %>%
 ```
 
 ```
+## Source: local data frame [1 x 13]
+## Groups: powiat_szkoly
+## 
 ##   powiat_szkoly nr_pv   min    q1 mediana    q3 max srednia   n   var
 ## 1       oławski     8 49.73 91.57   101.5 111.1 139   100.7 734 215.3
-##       bs dg_prz_uf gg_prz_uf
-## 1 0.6521     99.44       102
+## Variables not shown: bs (dbl), dg_prz_uf (dbl), gg_prz_uf (dbl)
 ```
