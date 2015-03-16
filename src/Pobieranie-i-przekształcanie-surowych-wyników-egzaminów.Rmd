@@ -35,7 +35,7 @@ Pobierzmy wyniki z matematyki z egzaminu gimnazjalnego z 2014 roku:
 1. Sprawdzamy, jaki to rodzaj i część egzaminu - http://zpd.ibe.edu.pl/doku.php?id=czesci_egzaminu
 2. Sprawdzamy, czy będą to *dane EWD* czy *dane PAOU* - http://zpd.ibe.edu.pl/doku.php?id=obazie
 3. Pobieramy dane:
-    ```{r}
+    ```{r, cache = TRUE}
     # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut.
     gmm14.surowe = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyka", 2014, TRUE) %>% collect()
     head(gmm14.surowe)
@@ -112,7 +112,7 @@ Pobierzmy dystraktory z przyrody z egzaminu gimnazjalnego z 2014 roku:
         ```
 2. Sprawdzamy, czy będą to *dane EWD* czy *dane PAOU* - http://zpd.ibe.edu.pl/doku.php?id=obazie
 3. Pobieramy dane:
-    ```{r}
+    ```{r, cache = TRUE}
     # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
     gmp14.surowe.dys = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "przedmioty przyrodnicze", 2014, TRUE, FALSE) %>% collect()
     head(gmp14.surowe.dys)
@@ -226,13 +226,14 @@ Złączmy przygotowane powyżej sumy punktów z informacjami o pierwszym przyst�
 * sprawdzając przystąpienia w obrębie całego egzaminu gimnazjalnego.
 
 W obydwu wypadkach dla *danych EWD*, bo właśnie na takich danych mamy policzone sumy punktów.
-```{r}
+```{r, cache = TRUE}
 # UWAGA! Wykonywanie tych poleceń może zająć kilka minut.
 filtrMat = filtruj_przystapienia(src, TRUE, "egzamin gimnazjalny", "matematyka", TRUE) %>% collect()
 filtrGim = filtruj_przystapienia(src, TRUE, "egzamin gimnazjalny", NULL, TRUE) %>% collect()
 head(filtrMat)
 head(filtrGim)
-
+```
+```{r}
 # filtrujemy
 gmm14.filtrMat = gmm14.surowe.sumy %>% inner_join(filtrMat)
 gmm14.filtrGim = gmm14.surowe.sumy %>% inner_join(filtrGim)
@@ -253,7 +254,7 @@ Warto jeszcze zauważyć, że złączane zbiory mogą zawierać jednakowo nazywa
 Przyłączmy do policzonych sum surowych punktów z egzaminu GMM 2014 wyniki sprawdzianu 2011.
 W tym celu musimy:
 1. Pobrać wyniki sprawdzianu 2011 z danych EWD (dodatkowo policzymy sumę punktów).
-```{r}
+```{r, cache = TRUE}
 # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
 spr11 = pobierz_wyniki_egzaminu(src, "sprawdzian", "", 2011, TRUE) %>% collect()
 spr11 = zsumuj_punkty(spr11)
