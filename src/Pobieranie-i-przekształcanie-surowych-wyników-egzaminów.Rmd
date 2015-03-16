@@ -191,20 +191,21 @@ Zastosowanie norm z Kalkulatora EWD wymaga zastosowania *skali*.
 Musimy zatem:
 
 1. Znaleźć stosowną skalę za pomocą funkcji `pobierz_skale()`.
+
+    ```{r}
+    # 1. wyszukujemy skalę
+    pobierz_skale(src) %>%
+      filter(normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014)
+    ```
+    Spośród wyświetlonych skal nas interesuje skala 723 (dotyczy tylko części *gm_m* - patrz kolumna *nazwa_skali*)
+
 2. Znormalizować wyniki.
 
-```{r}
-# 1. wyszukujemy skalę
-pobierz_skale(src) %>%
-  filter(normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014)
-```
-
-Spośród wyświetlonych skal nas interesuje skala 723 (dotyczy tylko części *gm_m* - patrz kolumna *nazwa_skali*)
-```{r}
-# 2. normalizujemy (dodatkowo zmieniając nazwę poprzedniej normalizacji, żeby móc porównać wyniki)
-gmm14.surowe.sumy = gmm14.surowe.sumy %>% rename(wynik_norm_dane = wynik_norm) %>% normalizuj_ekwikwantylowo(src, idSkali = 723)
-head(gmm14.surowe.sumy)
-```
+    ```{r}
+    # 2. normalizujemy (dodatkowo zmieniając nazwę poprzedniej normalizacji, żeby móc porównać wyniki)
+    gmm14.surowe.sumy = gmm14.surowe.sumy %>% rename(wynik_norm_dane = wynik_norm) %>% normalizuj_ekwikwantylowo(src, idSkali = 723)
+    head(gmm14.surowe.sumy)
+    ```
 
 Porównajmy wyniki przed i po normalizacji:
 ```{r}
@@ -299,7 +300,7 @@ Jak widać nie przyłączyło się nieco ponad 27 tys. uczniów (np. o opóźnio
 ## Ćwiczenie 7
 Zróbmy wykres rozrzutu dla wyników obydwu egzaminów.
 
-```{r}
+```{r, warning = FALSE}
 #geom_point() utworzy wykres rozrzutu
 polaczone %>% ggplot(aes(wynik, wynik_spr)) + geom_point()
 

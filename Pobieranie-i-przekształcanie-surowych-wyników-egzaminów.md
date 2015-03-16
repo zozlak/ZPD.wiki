@@ -170,7 +170,6 @@ Przeprowadźmy jakieś operacje na pobranych danych:
     
     ```
     ## stat_bin: binwidth defaulted to range/30. Use 'binwidth = x' to adjust this.
-    ## Auto-disconnecting postgres connection (5024, 1)
     ```
     
     ![plot of chunk unnamed-chunk-6](figure/unnamed-chunk-62.png) 
@@ -382,57 +381,58 @@ Zastosowanie norm z Kalkulatora EWD wymaga zastosowania *skali*.
 Musimy zatem:
 
 1. Znaleźć stosowną skalę za pomocą funkcji `pobierz_skale()`.
+
+    
+    ```r
+    # 1. wyszukujemy skalę
+    pobierz_skale(src) %>%
+      filter(normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014)
+    ```
+    
+    ```
+    ## Source: postgres 9.4.1 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
+    ## From: <derived table> [?? x 17]
+    ## Filter: normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin
+    ##   gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014 
+    ## 
+    ##    id_skali opis_skali   nazwa_skali rodzaj_skali skala_do_prezentacji
+    ## 1       723            ewd;gm_m;2014          ewd                 TRUE
+    ## 2       722              ewd;gm;2014          ewd                 TRUE
+    ## 3       723            ewd;gm_m;2014          ewd                 TRUE
+    ## 4       722              ewd;gm;2014          ewd                 TRUE
+    ## ..      ...        ...           ...          ...                  ...
+    ## Variables not shown: rodzaj_egzaminu (chr), czesc_egzaminu (chr), id_testu
+    ##   (int), rok (dbl), skalowanie (int), opis_skalowania (chr), estymacja
+    ##   (chr), data_skalowania (date), skalowanie_do_prezentacji (lgl),
+    ##   normy_ekwikwantylowe (lgl), posiada_eap (lgl), posiada_pv (lgl)
+    ```
+    Spośród wyświetlonych skal nas interesuje skala 723 (dotyczy tylko części *gm_m* - patrz kolumna *nazwa_skali*)
+
 2. Znormalizować wyniki.
 
-
-```r
-# 1. wyszukujemy skalę
-pobierz_skale(src) %>%
-  filter(normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014)
-```
-
-```
-## Source: postgres 9.4.1 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
-## From: <derived table> [?? x 17]
-## Filter: normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin
-##   gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014 
-## 
-##    id_skali opis_skali   nazwa_skali rodzaj_skali skala_do_prezentacji
-## 1       723            ewd;gm_m;2014          ewd                 TRUE
-## 2       722              ewd;gm;2014          ewd                 TRUE
-## 3       723            ewd;gm_m;2014          ewd                 TRUE
-## 4       722              ewd;gm;2014          ewd                 TRUE
-## ..      ...        ...           ...          ...                  ...
-## Variables not shown: rodzaj_egzaminu (chr), czesc_egzaminu (chr), id_testu
-##   (int), rok (dbl), skalowanie (int), opis_skalowania (chr), estymacja
-##   (chr), data_skalowania (date), skalowanie_do_prezentacji (lgl),
-##   normy_ekwikwantylowe (lgl), posiada_eap (lgl), posiada_pv (lgl)
-```
-
-Spośród wyświetlonych skal nas interesuje skala 723 (dotyczy tylko części *gm_m* - patrz kolumna *nazwa_skali*)
-
-```r
-# 2. normalizujemy (dodatkowo zmieniając nazwę poprzedniej normalizacji, żeby móc porównać wyniki)
-gmm14.surowe.sumy = gmm14.surowe.sumy %>% rename(wynik_norm_dane = wynik_norm) %>% normalizuj_ekwikwantylowo(src, idSkali = 723)
-```
-
-```
-## Joining by: "wynik"
-```
-
-```r
-head(gmm14.surowe.sumy)
-```
-
-```
-##   id_obserwacji id_testu id_szkoly  rok wynik wynik_norm_dane wynik_norm
-## 1      17233868     1596     14040 2014     4           77.79      77.08
-## 2      17233870     1596     14040 2014     5           81.72      81.01
-## 3      17233871     1596     14040 2014     4           77.79      77.08
-## 4       3099719     1596     14040 2014     8           90.56      89.95
-## 5      17233872     1596     14040 2014     6           85.07      84.39
-## 6      17233875     1596     14053 2014     8           90.56      89.95
-```
+    
+    ```r
+    # 2. normalizujemy (dodatkowo zmieniając nazwę poprzedniej normalizacji, żeby móc porównać wyniki)
+    gmm14.surowe.sumy = gmm14.surowe.sumy %>% rename(wynik_norm_dane = wynik_norm) %>% normalizuj_ekwikwantylowo(src, idSkali = 723)
+    ```
+    
+    ```
+    ## Joining by: "wynik"
+    ```
+    
+    ```r
+    head(gmm14.surowe.sumy)
+    ```
+    
+    ```
+    ##   id_obserwacji id_testu id_szkoly  rok wynik wynik_norm_dane wynik_norm
+    ## 1      17233868     1596     14040 2014     4           77.79      77.08
+    ## 2      17233870     1596     14040 2014     5           81.72      81.01
+    ## 3      17233871     1596     14040 2014     4           77.79      77.08
+    ## 4       3099719     1596     14040 2014     8           90.56      89.95
+    ## 5      17233872     1596     14040 2014     6           85.07      84.39
+    ## 6      17233875     1596     14053 2014     8           90.56      89.95
+    ```
 
 Porównajmy wyniki przed i po normalizacji:
 
@@ -646,19 +646,11 @@ Zróbmy wykres rozrzutu dla wyników obydwu egzaminów.
 polaczone %>% ggplot(aes(wynik, wynik_spr)) + geom_point()
 ```
 
-```
-## Warning: Removed 27595 rows containing missing values (geom_point).
-```
-
 ![plot of chunk unnamed-chunk-23](figure/unnamed-chunk-231.png) 
 
 ```r
 #geom_jitter() doda nieco "szumu" do danych
 polaczone %>% ggplot(aes(wynik, wynik_spr)) + geom_jitter()
-```
-
-```
-## Warning: Removed 27595 rows containing missing values (geom_point).
 ```
 
 ![plot of chunk unnamed-chunk-23](figure/unnamed-chunk-232.png) 
