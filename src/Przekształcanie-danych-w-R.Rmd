@@ -1,16 +1,3 @@
----
-title: "Przekształcanie danych w R"
-author: "Mateusz Żółtak"
-output:
-  html_document:
-    highlight: tango
----
-
-<!--
-%\VignetteEngine{knitr::rmarkdown}
-%\VignetteIndexEntry{Wstęp do R}
-\usepackage[utf8]{inputenc}
--->
 # Wstęp
 
 Poniżej zapoznamy się ze sposobami przekształcania danych w R, takimi jak:
