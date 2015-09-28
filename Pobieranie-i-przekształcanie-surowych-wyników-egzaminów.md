@@ -24,7 +24,7 @@ Jej składnia jest następująca:
 argumenty:
 
 * _src_ - uchwyt źródła danych dplyr-a (zwrócony przez funkcję `polacz()`)
-* _rodzajEgzaminu_ - rodzaj egzaminu, ktorego wyniki maja zostac pobrane  
+* _rodzajEgzaminu_ - rodzaj egzaminu, ktorego wyniki maja zostac pobrane
 * _czescEgzaminu_ - czesc egzaminu, ktorego wyniki maja zostac pobrane  
 * _rokEgzaminu_ - rok egzaminu, ktorego wyniki maja zostac pobrane  
 * _czyEwd_ - wybor, czy maja byc pobrane wyniki gromadzone przez EWD, czy PAOU  
@@ -91,6 +91,13 @@ Obliczmy sumę punktów dla każdego ucznia i wyświetlmy histogram wyników.
     ```r
     gmp11_surowe_sumy = gmp11_surowe %>%
       zsumuj_punkty()
+    ```
+    
+    ```
+    ## Auto-disconnecting postgres connection (13529, 1)
+    ```
+    
+    ```r
     head(gmp11_surowe_sumy)
     ```
     
@@ -152,45 +159,40 @@ Obliczmy sumę punktów dla każdego ucznia i wyświetlmy histogram wyników.
 
 Dla tego samego egzaminu pobierzmy dane w dystraktorach wraz z dołączonymi informacjami kontekstowymi z grupy danych ![uczniowieTesty](http://zpd.ibe.edu.pl/doku.php?id=r_gr_uczniowieTesty):
 
-    
-    ```r
-    # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
-    gmp11_surowe_dys = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyka", 2013, TRUE, FALSE) %>%
-      inner_join(pobierz_dane_uczniowie_testy(src)) %>% 
-      collect()
-    ```
-    
-    ```
-    ## Warning in pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny",
-    ## "matematyka", : Pobierasz niezbuforowane dane!
-    ```
-    
-    ```
-    ## Joining by: c("id_obserwacji", "id_testu", "id_szkoly", "rok")
-    ```
-    
-    ```r
-    head(gmp11_surowe_dys)
-    ```
-    
-    ```
-    ## Source: local data frame [6 x 32]
-    ## 
-    ##   id_obserwacji id_testu id_szkoly   rok k_4129 k_4130 k_4131 k_4132
-    ##           (int)    (int)     (int) (dbl)  (int)  (int)  (int)  (int)
-    ## 1       3095157     1481     19812  2013      3      4      3      2
-    ## 2       2709340     1481     31174  2013      3      2      2      2
-    ## 3       3095159     1481     19250  2013      2      4      1      2
-    ## 4       3095162     1481     19270  2013      3      4      4      2
-    ## 5       3095163     1481     19276  2013      3      4      3      2
-    ## 6       3095167     1481     19288  2013      2      1      4      1
-    ## Variables not shown: k_4133 (int), k_4134 (int), k_4135 (int), k_4136
-    ##   (int), k_4137 (int), k_4138 (int), k_4139 (int), k_4140 (int), k_4141
-    ##   (int), k_4142 (int), k_4143 (int), k_4144 (int), k_4145 (int), k_4146
-    ##   (int), k_4147 (int), k_4148 (int), k_4149 (int), k_4150 (int), k_4151
-    ##   (int), dysleksja (lgl), laureat (lgl), pop_podejscie (chr), oke (chr),
-    ##   zrodlo (chr)
-    ```
+
+```r
+# UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
+gmp11_surowe_dys = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyczno-przyrodnicza", 2011, TRUE, FALSE) %>%
+  inner_join(pobierz_dane_uczniowie_testy(src)) %>% 
+  collect()
+```
+
+```
+## Joining by: c("id_obserwacji", "id_testu", "id_szkoly", "rok")
+```
+
+```r
+head(gmp11_surowe_dys)
+```
+
+```
+## Source: local data frame [6 x 32]
+## 
+##   id_obserwacji id_testu id_szkoly   rok k_4129 k_4130 k_4131 k_4132
+##           (int)    (int)     (int) (dbl)  (int)  (int)  (int)  (int)
+## 1       3095157     1481     19812  2013      3      4      3      2
+## 2       2709340     1481     31174  2013      3      2      2      2
+## 3       3095159     1481     19250  2013      2      4      1      2
+## 4       3095162     1481     19270  2013      3      4      4      2
+## 5       3095163     1481     19276  2013      3      4      3      2
+## 6       3095167     1481     19288  2013      2      1      4      1
+## Variables not shown: k_4133 (int), k_4134 (int), k_4135 (int), k_4136
+##   (int), k_4137 (int), k_4138 (int), k_4139 (int), k_4140 (int), k_4141
+##   (int), k_4142 (int), k_4143 (int), k_4144 (int), k_4145 (int), k_4146
+##   (int), k_4147 (int), k_4148 (int), k_4149 (int), k_4150 (int), k_4151
+##   (int), dysleksja (lgl), laureat (lgl), pop_podejscie (chr), oke (chr),
+##   zrodlo (chr)
+```
 
 ## Ćwiczenie 4
 
@@ -203,13 +205,15 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     ```r
     gmp11_surowe_dys %>% 
       select(k_4129) %>% 
-      table()
+      table() * 100 / nrow(gmp11_surowe_dys)
     ```
     
     ```
     ## .
-    ##     -2     -1      1      2      3      4 
-    ##      8    591  32907 158919 157064  30144
+    ##           -2           -1            1            2            3 
+    ##  0.002107298  0.155676667  8.668108410 41.861218598 41.372588790 
+    ##            4 
+    ##  7.940300237
     ```
 
 3. Porównując wyniki z treścią arkusza wygodniej byłoby operować na rzeczywistych kodach odpowiedzi. W celu "odkodowania" dystraktorów możemy użyć funkcji `odkoduj_dystraktory()`:
@@ -219,13 +223,15 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     gmp11_surowe_dys %>% 
       select(k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
-      table()
+      table() * 100 / nrow(gmp11_surowe_dys)
     ```
     
     ```
     ## .
-    ##     -1     -2      A      B      C      D 
-    ##    591      8  32907 158919 157064  30144
+    ##           -1           -2            A            B            C 
+    ##  0.155676667  0.002107298  8.668108410 41.861218598 41.372588790 
+    ##            D 
+    ##  7.940300237
     ```
 
 4. Wykonajmy te same analizy w podziale na wersję arkusza. W tym celu dołączymy informację o arkuszu z grupy danych ![testy](http://zpd.ibe.edu.pl/doku.php?id=r_gr_testy)
@@ -243,17 +249,18 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     ```
     
     ```r
-    gmp11_surowe_dys %>%
+    czestosci = gmp11_surowe_dys %>%
       select(id_testu, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
+    round(czestosci * 100 / rowSums(czestosci), 1)
     ```
     
     ```
     ##         k_4129
-    ## id_testu    -1    -2     A     B     C     D
-    ##     1481   273     5 18865 67768 81372  9935
-    ##     1482   318     3 14042 91151 75692 20209
+    ## id_testu   -1   -2    A    B    C    D
+    ##     1481  0.2  0.0 10.6 38.0 45.7  5.6
+    ##     1482  0.2  0.0  7.0 45.3 37.6 10.0
     ```
 
 5. Nasze analizy zakłócane są jeszcze przez laureatów - jako że wszystkim laureatom przypisywana jest wersja A arkusza sztucznie zawyżają oni częstośc występowania poprawnej odpowiedzi w wersji A arkusza. Usuńmy ich zatem z naszej analizy:
