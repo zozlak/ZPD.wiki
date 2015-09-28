@@ -57,20 +57,21 @@ wskazniki_all
 ```
 
 ```
-## Source: local data frame [210 x 12]
+## Source: local data frame [394 x 12]
 ## 
-##    rodzaj_wsk wskaznik okres wsk_do_prezentacji              skrot
-## 1         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 2         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 3         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 4         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 5         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 6         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 7         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 8         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 9         pwe  paou_gh     1               TRUE gim. humanistyczny
-## 10        pwe  paou_gh     1               TRUE gim. humanistyczny
-## ..        ...      ...   ...                ...                ...
+##    rodzaj_wsk    wskaznik okres wsk_do_prezentacji      skrot
+##         (chr)       (chr) (int)              (lgl)      (chr)
+## 1         pwe paou_sp_war     1               TRUE sprawdzian
+## 2         pwe paou_sp_war     1               TRUE sprawdzian
+## 3         pwe paou_sp_war     1               TRUE sprawdzian
+## 4         pwe paou_sp_war     1               TRUE sprawdzian
+## 5         pwe paou_sp_war     1               TRUE sprawdzian
+## 6         pwe paou_sp_war     1               TRUE sprawdzian
+## 7         pwe paou_sp_war     1               TRUE sprawdzian
+## 8         pwe paou_sp_war     1               TRUE sprawdzian
+## 9         pwe paou_sp_war     1               TRUE sprawdzian
+## 10        pwe paou_sp_war     1               TRUE sprawdzian
+## ..        ...         ...   ...                ...        ...
 ## Variables not shown: opis_wsk (chr), rok_do (int), typ_szkoly (chr),
 ##   rodzaj_egzaminu (chr), czesc_egzaminu (chr), id_skali (int), skalowanie
 ##   (int)
@@ -96,7 +97,8 @@ unique(wskazniki_all$rodzaj_egzaminu)
 ```
 
 ```
-## [1] "egzamin gimnazjalny" "sprawdzian"          "matura"
+## [1] "sprawdzian"          "matura"              "egzamin gimnazjalny"
+## [4] NA
 ```
 
 ```r
@@ -104,7 +106,7 @@ unique(wskazniki_all$typ_szkoly)
 ```
 
 ```
-## [1] "gimn." "SP"    "LO"    "T"
+## [1] "SP"    "TU"    "T"     "LP"    "LOU"   "LO"    "gimn."
 ```
 
 ```r
@@ -112,19 +114,20 @@ unique(wskazniki_all$czesc_egzaminu)
 ```
 
 ```
-##  [1] "humanistyczna"             "matematyczno-przyrodnicza"
-##  [3] ""                          "j. polski"                
-##  [5] "historia i WOS"            "matematyka"               
-##  [7] "przedmioty przyrodnicze"   NA                         
-##  [9] "j. polski podstawowa"      "historia podstawowa"      
-## [11] "WOS podstawowa"            "matematyka podstawowa"    
-## [13] "biologia podstawowa"       "chemia podstawowa"        
-## [15] "fizyka podstawowa"         "geografia podstawowa"     
-## [17] "informatyka podstawowa"    "j. polski rozszerzona"    
-## [19] "historia rozszerzona"      "WOS rozszerzona"          
-## [21] "matematyka rozszerzona"    "biologia rozszerzona"     
-## [23] "chemia rozszerzona"        "fizyka rozszerzona"       
-## [25] "geografia rozszerzona"     "informatyka rozszerzona"
+##  [1] ""                          "j. angielski podstawowa"  
+##  [3] "matematyka podstawowa"     "j. polski podstawowa"     
+##  [5] "historia podstawowa"       "WOS podstawowa"           
+##  [7] "biologia podstawowa"       "chemia podstawowa"        
+##  [9] "fizyka podstawowa"         "geografia podstawowa"     
+## [11] "informatyka podstawowa"    NA                         
+## [13] "j. polski rozszerzona"     "historia rozszerzona"     
+## [15] "WOS rozszerzona"           "matematyka rozszerzona"   
+## [17] "biologia rozszerzona"      "chemia rozszerzona"       
+## [19] "fizyka rozszerzona"        "geografia rozszerzona"    
+## [21] "informatyka rozszerzona"   "humanistyczna"            
+## [23] "historia i WOS"            "j. polski"                
+## [25] "matematyczno-przyrodnicza" "matematyka"               
+## [27] "przedmioty przyrodnicze"
 ```
 
 ```r
@@ -143,10 +146,11 @@ unique(wskazniki_all$wskaznik)
 ```
 
 ```
-##  [1] "paou_gh"     "paou_gmp"    "paou_sp"     "gh_bt_mod"   "gh_p_bt_mod"
-##  [6] "gh_h_bt_mod" "gmp_bt_mod"  "gm_m_bt_mod" "gm_p_bt_mod" "mlp_tl_wgr" 
-## [11] "mth_tl_wgr"  "mtp_tl_wgr"  "mtm_tl_wgr"  "mlh_tl_wgr"  "mtmp_tl_wgr"
-## [16] "mlmp_tl_wgr" "mlm_tl_wgr"
+##  [1] "paou_sp_war"    "paou_m_ang_war" "paou_m_mat_war" "mlh_tl_wgr"    
+##  [5] "mlmp_tl_wgr"    "mlm_tl_wgr"     "mlp_tl_wgr"     "mth_tl_wgr"    
+##  [9] "mtmp_tl_wgr"    "mtm_tl_wgr"     "mtp_tl_wgr"     "gh_2015"       
+## [13] "gh_h_2015"      "gh_p_2015"      "gm_2015"        "gm_m_2015"     
+## [17] "gm_p_2015"      "paou_gmp_war"   "paou_gh_war"
 ```
 
 Korzystając z opisanych powyżej zmiennych możemy odpowiednio filtrować ramkę danych w poszukiwaniu interesującego nas wskaźnika.  
@@ -172,21 +176,22 @@ wskazniki_all %>%
 ```
 ## Source: local data frame [12 x 9]
 ## 
-##    rodzaj_wsk wskaznik okres wsk_do_prezentacji                     skrot
-## 1         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 2         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 3         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 4         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 5         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 6         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 7         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 8         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 9         pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 10        pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 11        pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## 12        pwe  paou_sp     1               TRUE sprawdzian szóstoklasisty
-## Variables not shown: rok_do (int), typ_szkoly (chr), rodzaj_egzaminu
-##   (chr), czesc_egzaminu (chr)
+##    rodzaj_wsk    wskaznik okres wsk_do_prezentacji      skrot rok_do
+##         (chr)       (chr) (int)              (lgl)      (chr)  (int)
+## 1         pwe paou_sp_war     1               TRUE sprawdzian   2002
+## 2         pwe paou_sp_war     1               TRUE sprawdzian   2003
+## 3         pwe paou_sp_war     1               TRUE sprawdzian   2004
+## 4         pwe paou_sp_war     1               TRUE sprawdzian   2005
+## 5         pwe paou_sp_war     1               TRUE sprawdzian   2006
+## 6         pwe paou_sp_war     1               TRUE sprawdzian   2007
+## 7         pwe paou_sp_war     1               TRUE sprawdzian   2008
+## 8         pwe paou_sp_war     1               TRUE sprawdzian   2009
+## 9         pwe paou_sp_war     1               TRUE sprawdzian   2010
+## 10        pwe paou_sp_war     1               TRUE sprawdzian   2011
+## 11        pwe paou_sp_war     1               TRUE sprawdzian   2012
+## 12        pwe paou_sp_war     1               TRUE sprawdzian   2013
+## Variables not shown: typ_szkoly (chr), rodzaj_egzaminu (chr),
+##   czesc_egzaminu (chr)
 ```
 
 Jak widać w tym wypadku mamy do czynienia z jednym wskaźnikiem (zmienna *wskaznik*) **paou_sp**, który występuje dla lat 2002-2013.
@@ -210,6 +215,7 @@ wskazniki_all %>%
 ## Source: local data frame [24 x 9]
 ## 
 ##    rodzaj_wsk   wskaznik okres wsk_do_prezentacji         skrot rok_do
+##         (chr)      (chr) (int)              (lgl)         (chr)  (int)
 ## 1         ewd mlh_tl_wgr     3               TRUE humanistyczny   2012
 ## 2         ewd mth_tl_wgr     3               TRUE humanistyczny   2012
 ## 3         ewd mlh_tl_wgr     3               TRUE humanistyczny   2012
@@ -252,22 +258,23 @@ pwe_spr
 ```
 
 ```
-## Source: postgres 9.4.1 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
+## Source: postgres 9.4.4 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
 ## From: <derived table> [?? x 31]
 ## Filter: wskaznik == "paou_sp" 
 ## 
-##    id_ww rodzaj_wsk wskaznik okres_wsk rok_do id_szkoly  rok
-## 1  42055        pwe  paou_sp      2002   2002     40418 2002
-## 2  42056        pwe  paou_sp      2002   2002     40419 2002
-## 3  42057        pwe  paou_sp      2002   2002     40420 2002
-## 4  42058        pwe  paou_sp      2002   2002     40421 2002
-## 5  42059        pwe  paou_sp      2002   2002     40423 2002
-## 6  42060        pwe  paou_sp      2002   2002     40424 2002
-## 7  42061        pwe  paou_sp      2002   2002     40425 2002
-## 8  42062        pwe  paou_sp      2002   2002     40426 2002
-## 9  42063        pwe  paou_sp      2002   2002     40432 2002
-## 10 42064        pwe  paou_sp      2002   2002     40433 2002
-## ..   ...        ...      ...       ...    ...       ...  ...
+##    id_ww rodzaj_wsk wskaznik okres_wsk rok_do id_szkoly   rok
+##    (int)      (chr)    (chr)     (chr)  (int)     (int) (int)
+## 1  10233        pwe  paou_sp      2002   2002     40417  2002
+## 2  42055        pwe  paou_sp      2002   2002     40418  2002
+## 3  42056        pwe  paou_sp      2002   2002     40419  2002
+## 4  42057        pwe  paou_sp      2002   2002     40420  2002
+## 5  42058        pwe  paou_sp      2002   2002     40421  2002
+## 6  42059        pwe  paou_sp      2002   2002     40423  2002
+## 7  42060        pwe  paou_sp      2002   2002     40424  2002
+## 8  42061        pwe  paou_sp      2002   2002     40425  2002
+## 9  42062        pwe  paou_sp      2002   2002     40426  2002
+## 10 42063        pwe  paou_sp      2002   2002     40432  2002
+## ..   ...        ...      ...       ...    ...       ...   ...
 ## Variables not shown: poziom_agregacji (chr), teryt_jst (int), gmina_jst
 ##   (chr), powiat_jst (chr), wojewodztwo_jst (chr), pomin (lgl), kategoria
 ##   (int), wyswietlaj (lgl), komunikat (chr), srednia (dbl), bs (dbl), q1
@@ -290,12 +297,13 @@ wskaznik_spr %>% select(wskaznik) %>% distinct() # podglądamy nazwę wskaźnika
 ```
 
 ```
-## Source: postgres 9.4.1 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
+## Source: postgres 9.4.4 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
 ## From: <derived table> [?? x 1]
 ## 
-##    wskaznik
-## 1   paou_sp
-## ..      ...
+##       wskaznik
+##          (chr)
+## 1  paou_sp_war
+## ..         ...
 ```
 
 ```r
@@ -305,21 +313,22 @@ pwe_spr
 ```
 
 ```
-## Source: postgres 9.4.1 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
+## Source: postgres 9.4.4 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
 ## From: <derived table> [?? x 31]
 ## 
-##     id_ww rodzaj_wsk wskaznik okres_wsk rok_do id_szkoly  rok
-## 1  283164        pwe  paou_sp      2003   2003     45950 2003
-## 2  283170        pwe  paou_sp      2003   2003     45739 2003
-## 3  908034        pwe  paou_sp      2003   2003     31679 2003
-## 4  908035        pwe  paou_sp      2003   2003     31680 2003
-## 5  908036        pwe  paou_sp      2003   2003     31681 2003
-## 6  908037        pwe  paou_sp      2003   2003     31682 2003
-## 7  908038        pwe  paou_sp      2003   2003     31683 2003
-## 8  908039        pwe  paou_sp      2003   2003     31684 2003
-## 9  908040        pwe  paou_sp      2003   2003     31685 2003
-## 10 908041        pwe  paou_sp      2003   2003     31686 2003
-## ..    ...        ...      ...       ...    ...       ...  ...
+##      id_ww rodzaj_wsk    wskaznik okres_wsk rok_do id_szkoly   rok
+##      (int)      (chr)       (chr)     (chr)  (int)     (int) (int)
+## 1  2318686        pwe paou_sp_war      2004   2004        NA  2004
+## 2  2318687        pwe paou_sp_war      2004   2004        NA  2004
+## 3  2318688        pwe paou_sp_war      2004   2004        NA  2004
+## 4  2318689        pwe paou_sp_war      2004   2004        NA  2004
+## 5  2318690        pwe paou_sp_war      2004   2004        NA  2004
+## 6  2318691        pwe paou_sp_war      2004   2004        NA  2004
+## 7  2318692        pwe paou_sp_war      2004   2004        NA  2004
+## 8  2318693        pwe paou_sp_war      2004   2004        NA  2004
+## 9  2318694        pwe paou_sp_war      2004   2004        NA  2004
+## 10 2318695        pwe paou_sp_war      2004   2004        NA  2004
+## ..     ...        ...         ...       ...    ...       ...   ...
 ## Variables not shown: poziom_agregacji (chr), teryt_jst (int), gmina_jst
 ##   (chr), powiat_jst (chr), wojewodztwo_jst (chr), pomin (lgl), kategoria
 ##   (int), wyswietlaj (lgl), komunikat (chr), srednia (dbl), bs (dbl), q1
@@ -349,7 +358,11 @@ ggplot(pwe_spr_woj, aes(x = rok, y = srednia, color = wojewodztwo_jst, fill = wo
   geom_hline(aes(yintercept = 100), linetype = "dashed")
 ```
 
-![plot of chunk unnamed-chunk-10](figure/unnamed-chunk-10.png) 
+```
+## Auto-disconnecting postgres connection (13529, 3)
+```
+
+![plot of chunk unnamed-chunk-10](figure/unnamed-chunk-10-1.png) 
 
 Podobnie możemy pobrać np. wskaźniki PWE dla części humanistycznej egzaminu gimnazjalnego dla powiatów z województwa pomorskiego:
 
@@ -366,12 +379,8 @@ wskaznik_gh %>% select(wskaznik) %>% distinct() # podglądamy nazwę wskaźnika
 ```
 
 ```
-## Source: postgres 9.4.1 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
+## Source: postgres 9.4.4 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
 ## From: <derived table> [?? x 1]
-## 
-##    wskaznik
-## 1   paou_gh
-## ..      ...
 ```
 
 ```r
@@ -388,26 +397,7 @@ pwe_gh_pomorskie
 ```
 
 ```
-## Source: local data frame [240 x 31]
-## 
-##     id_ww rodzaj_wsk wskaznik okres_wsk rok_do id_szkoly  rok
-## 1  442248        pwe  paou_gh      2007   2007        NA 2007
-## 2  442249        pwe  paou_gh      2007   2007        NA 2007
-## 3  442250        pwe  paou_gh      2007   2007        NA 2007
-## 4  442251        pwe  paou_gh      2007   2007        NA 2007
-## 5  442252        pwe  paou_gh      2007   2007        NA 2007
-## 6  442253        pwe  paou_gh      2007   2007        NA 2007
-## 7  442254        pwe  paou_gh      2007   2007        NA 2007
-## 8  442255        pwe  paou_gh      2007   2007        NA 2007
-## 9  442256        pwe  paou_gh      2007   2007        NA 2007
-## 10 442257        pwe  paou_gh      2007   2007        NA 2007
-## ..    ...        ...      ...       ...    ...       ...  ...
-## Variables not shown: poziom_agregacji (chr), teryt_jst (int), gmina_jst
-##   (chr), powiat_jst (chr), wojewodztwo_jst (chr), pomin (lgl), kategoria
-##   (int), wyswietlaj (lgl), komunikat (chr), srednia (dbl), bs (dbl), q1
-##   (dbl), mediana (dbl), q3 (dbl), min (dbl), max (dbl), ewd (dbl), bs_ewd
-##   (dbl), trend_ewd (dbl), bs_trend_ewd (dbl), korelacja (dbl), lu (int),
-##   lu_ewd (int), lu_wszyscy (int)
+## Source: local data frame [0 x 0]
 ```
 
 Teraz możemy jeszcze np. odfiltrować jedynie wyniki dla 2007 roku i posortować je od najwyższych do najniższych w województwie (na podstawie wartości średniej).
@@ -421,29 +411,7 @@ pwe_gh_pomorskie %>%
 ```
 
 ```
-## Source: local data frame [20 x 5]
-## 
-##     rok   powiat_jst srednia     bs   lu
-## 1  2007       Gdynia  101.05 0.3523 2689
-## 2  2007       Gdańsk   97.87 0.2711 4961
-## 3  2007        Sopot   97.18 0.9603  335
-## 4  2007       Słupsk   97.13 0.5191 1235
-## 5  2007     lęborski   94.54 0.5666  990
-## 6  2007      gdański   93.86 0.4970 1285
-## 7  2007   kwidzyński   93.57 0.5207 1144
-## 8  2007   kościerski   93.39 0.5458 1073
-## 9  2007  wejherowski   93.29 0.3427 2945
-## 10 2007     tczewski   93.29 0.4558 1599
-## 11 2007    chojnicki   92.39 0.4666 1485
-## 12 2007     kartuski   92.19 0.4149 1831
-## 13 2007 starogardzki   92.05 0.4277 1939
-## 14 2007    malborski   91.95 0.5616  981
-## 15 2007     bytowski   91.93 0.5076 1274
-## 16 2007  człuchowski   91.34 0.5743  905
-## 17 2007        pucki   91.14 0.5417 1037
-## 18 2007     sztumski   91.01 0.7422  583
-## 19 2007  nowodworski   90.51 0.7674  529
-## 20 2007      słupski   87.82 0.5076 1368
+## Error in eval(expr, envir, enclos): nie znaleziono obiektu 'rok'
 ```
 
 ### Pobieranie wartości wskaźników dla szkół
@@ -488,20 +456,7 @@ pwe_gim_opolskie %>%
 ```
 
 ```
-## Source: local data frame [150 x 6]
-## 
-##    id_szkoly typ_szkoly wojewodztwo_szkoly  rok srednia    bs
-## 1      17786      gimn.           opolskie 2010   99.10 2.633
-## 2      17789      gimn.           opolskie 2010  102.51 1.269
-## 3      17788      gimn.           opolskie 2010  103.14 1.383
-## 4      17787      gimn.           opolskie 2010  102.45 1.304
-## 5      17816      gimn.           opolskie 2010   97.52 3.393
-## 6      17812      gimn.           opolskie 2010   95.82 1.612
-## 7      17817      gimn.           opolskie 2010  104.52 1.703
-## 8      17810      gimn.           opolskie 2010   92.98 3.884
-## 9      17813      gimn.           opolskie 2010  102.54 1.306
-## 10     17815      gimn.           opolskie 2010   78.86 2.111
-## ..       ...        ...                ...  ...     ...   ...
+## Error in eval(expr, envir, enclos): nie znaleziono obiektu 'id_szkoly'
 ```
 
 Pytania dla dociekliwych:
@@ -518,7 +473,9 @@ ggplot(pwe_gim_opolskie, aes(x=srednia, fill=publiczna)) +
   geom_density(alpha=.3)
 ```
 
-![plot of chunk unnamed-chunk-14](figure/unnamed-chunk-14.png) 
+```
+## Error in eval(expr, envir, enclos): nie znaleziono obiektu 'srednia'
+```
 
 -----
 
@@ -558,27 +515,28 @@ ewd_t_krakow %>%
 ```
 ## Source: local data frame [20 x 5]
 ## 
-##       wskaznik srednia     ewd                                nazwa_szkoly
-## 1   mth_tl_wgr   97.37 -2.9033                 Technikum Mechaniczne nr 15
-## 2   mtp_tl_wgr   97.16 -2.6414                 Technikum Mechaniczne nr 15
-## 3  mtmp_tl_wgr  100.55 -1.5318                 Technikum Mechaniczne nr 15
-## 4   mtm_tl_wgr  100.53 -1.2723                 Technikum Mechaniczne nr 15
-## 5   mth_tl_wgr  104.50  2.9301               Technikum Komunikacyjne nr 25
-## 6   mtp_tl_wgr  104.22  3.1134               Technikum Komunikacyjne nr 25
-## 7  mtmp_tl_wgr  104.94  1.6283               Technikum Komunikacyjne nr 25
-## 8   mtm_tl_wgr  104.82  1.7935               Technikum Komunikacyjne nr 25
-## 9   mth_tl_wgr  101.47  1.5857       Technikum Inżynierii Środowiska nr 13
-## 10  mtp_tl_wgr  101.65  1.4876       Technikum Inżynierii Środowiska nr 13
-## 11 mtmp_tl_wgr   91.76 -4.4439       Technikum Inżynierii Środowiska nr 13
-## 12  mtm_tl_wgr   91.50 -4.9383       Technikum Inżynierii Środowiska nr 13
-## 13  mth_tl_wgr   99.35  1.0621    Technikum Kształtowania Środowiska nr 24
-## 14  mtp_tl_wgr   98.76  0.5932    Technikum Kształtowania Środowiska nr 24
-## 15 mtmp_tl_wgr   97.31 -0.5316    Technikum Kształtowania Środowiska nr 24
-## 16  mtm_tl_wgr   97.32 -0.4866    Technikum Kształtowania Środowiska nr 24
-## 17  mth_tl_wgr   98.30 -2.0137 Technikum Ekonomiczne I Elektroniczne nr 23
-## 18  mtp_tl_wgr   98.05 -2.3390 Technikum Ekonomiczne I Elektroniczne nr 23
-## 19 mtmp_tl_wgr   94.29 -4.0697 Technikum Ekonomiczne I Elektroniczne nr 23
-## 20  mtm_tl_wgr   94.26 -4.1626 Technikum Ekonomiczne I Elektroniczne nr 23
-## Variables not shown: publiczna (lgl)
+##      wskaznik  srednia       ewd
+##         (chr)    (dbl)     (dbl)
+## 1  mtm_tl_wgr  90.0182 -5.544100
+## 2  mtm_tl_wgr 107.2780  2.234780
+## 3  mtm_tl_wgr  99.9548 -1.554560
+## 4  mtm_tl_wgr 111.4780  1.379120
+## 5  mtm_tl_wgr  94.8222 -3.985440
+## 6  mtm_tl_wgr  98.1471 -2.248000
+## 7  mtm_tl_wgr 106.6450  2.526190
+## 8  mtm_tl_wgr  93.2225 -1.972320
+## 9  mtm_tl_wgr  94.2552 -4.162610
+## 10 mtm_tl_wgr  92.3054 -5.787940
+## 11 mtm_tl_wgr 100.4390 -0.714075
+## 12 mtm_tl_wgr  96.4576 -3.717300
+## 13 mtm_tl_wgr 105.2260  4.289810
+## 14 mtm_tl_wgr  92.8082 -5.388670
+## 15 mtm_tl_wgr  91.8344 -1.194210
+## 16 mtm_tl_wgr 128.8930 15.169900
+## 17 mtm_tl_wgr 102.2150  0.704371
+## 18 mtm_tl_wgr  94.7400 -3.905620
+## 19 mtm_tl_wgr 110.5510  4.597990
+## 20 mtm_tl_wgr  91.4975 -4.938350
+## Variables not shown: nazwa_szkoly (chr), publiczna (lgl)
 ```
 
