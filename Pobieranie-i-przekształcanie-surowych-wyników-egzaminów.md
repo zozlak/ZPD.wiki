@@ -1,3 +1,7 @@
+---
+output: 
+  html_document
+---
 # Wymagania
 Załadujmy potrzebne pakiety i nawiążmy połączenie z bazą:
 
@@ -9,7 +13,7 @@ src = polacz()
 
 # Uwagi dotyczące danych
 
-Pobieranie dużych ilości danych z bazy (jak np. wyników egzaminu dla całego rocznika) może zająć kilkanaście minut. Stosowne fragmenty kodu oznaczone zostały odpowiednim komentarzem.
+Pobieranie dużych ilości danych z bazy (jak np. wyników egzaminu dla całego rocznika) może zająć kilkanaście minut (a w wypadku, gdy pobiera je wiele osób równocześnie odpowiednio dłużej). Stosowne fragmenty kodu oznaczone zostały odpowiednim komentarzem.
 
 # Pobieranie wyników surowych
 
@@ -19,7 +23,7 @@ Jej składnia jest następująca:
 `pobierz_wyniki_egzaminu(src, rodzajEgzaminu, czescEgzaminu, rokEgzaminu, czyEwd, punktuj = TRUE, idSkali = NULL, skroc = TRUE)`  
 argumenty:
 
-* _src_ - uchwyt źródła danych dplyr-a  
+* _src_ - uchwyt źródła danych dplyr-a (zwrócony przez funkcję `polacz()`)
 * _rodzajEgzaminu_ - rodzaj egzaminu, ktorego wyniki maja zostac pobrane  
 * _czescEgzaminu_ - czesc egzaminu, ktorego wyniki maja zostac pobrane  
 * _rokEgzaminu_ - rok egzaminu, ktorego wyniki maja zostac pobrane  
@@ -31,45 +35,46 @@ argumenty:
 Najkrótsze zastosowanie tej funkcji to `pobierz_wyniki_egzaminu(src, rodzajEgzaminu, czescEgzaminu, rokEgzaminu, czyEwd)` (domyślnie zwraca ona punkty, a nie dystraktory i nie jest stosowana żadna skala).
 
 ## Ćwiczenie 1
-Pobierzmy wyniki z matematyki z egzaminu gimnazjalnego z 2014 roku:
+
+Pobierzmy wyniki egzaminu gimnazjalnego w części matematyczno-przyrodniczej w 2011 roku:
 
 1. Sprawdzamy, jaki to rodzaj i część egzaminu - http://zpd.ibe.edu.pl/doku.php?id=czesci_egzaminu
-2. Sprawdzamy, czy będą to *dane EWD* czy *dane PAOU* - http://zpd.ibe.edu.pl/doku.php?id=obazie
+2. Sprawdzamy, czy będą to *dane EWD* czy *dane ZAOU* - http://zpd.ibe.edu.pl/doku.php?id=obazie
 3. Pobieramy dane:
     
     ```r
     # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut.
-    gmm14.surowe = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyka", 2014, TRUE) %>% collect()
+    gmp11_surowe = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyczno-przyrodnicza", 2011, TRUE) %>% collect()
+    head(gmp11_surowe)
     ```
     
     ```
-    ## Auto-disconnecting postgres connection (1746, 3)
-    ```
-    
-    ```r
-    head(gmm14.surowe)
-    ```
-    
-    ```
-    ## Source: local data frame [6 x 27]
+    ## Source: local data frame [6 x 50]
     ## 
-    ##   id_obserwacji id_testu id_szkoly  rok k_7424 k_7425 k_7426 k_7427 k_7428
-    ## 1      17233868     1596     14040 2014      0      0      0      0      1
-    ## 2      17233870     1596     14040 2014      0      1      1      0      0
-    ## 3      17233871     1596     14040 2014      1      0      0      1      0
-    ## 4       3099719     1596     14040 2014      1      0      1      0      0
-    ## 5      17233872     1596     14040 2014      0      0      0      1      1
-    ## 6      17233875     1596     14053 2014      1      0      0      0      0
-    ## Variables not shown: k_7429 (dbl), k_7430 (dbl), k_7431 (dbl), k_7432
-    ##   (dbl), k_7433 (dbl), k_7434 (dbl), k_7435 (dbl), k_7436 (dbl), k_7437
-    ##   (dbl), k_7438 (dbl), k_7439 (dbl), k_7440 (dbl), k_7441 (dbl), k_7442
-    ##   (dbl), k_7443 (dbl), k_7444 (dbl), k_7445 (dbl), k_7446 (dbl)
+    ##   id_obserwacji id_testu id_szkoly   rok k_995 k_996 k_997 k_998 k_999
+    ##           (int)    (int)     (int) (dbl) (dbl) (dbl) (dbl) (dbl) (dbl)
+    ## 1       1876177      871     15347  2011     0     1     0     0     0
+    ## 2       2301664      871     16020  2011     1     0     0     0     0
+    ## 3       1873968      871     14415  2011     0     0     0     1     0
+    ## 4       2301665      871     14615  2011     0     0     0     1     1
+    ## 5       2301666      871     17497  2011     1     0     0     0     0
+    ## 6       2301667      871     17771  2011     0     0     0     0     0
+    ## Variables not shown: k_1000 (dbl), k_1001 (dbl), k_1002 (dbl), k_1003
+    ##   (dbl), k_1004 (dbl), k_1005 (dbl), k_1006 (dbl), k_1007 (dbl), k_1008
+    ##   (dbl), k_1009 (dbl), k_1010 (dbl), k_1011 (dbl), k_1012 (dbl), k_1013
+    ##   (dbl), k_1014 (dbl), k_1015 (dbl), k_1016 (dbl), k_1017 (dbl), k_1018
+    ##   (dbl), k_1019 (dbl), k_1020 (dbl), k_1021 (dbl), k_1022 (dbl), k_1023
+    ##   (dbl), k_1024 (dbl), k_1025 (dbl), k_1026 (dbl), k_1027 (dbl), k_1028
+    ##   (dbl), k_1029 (dbl), k_1030 (dbl), k_1031 (dbl), k_1032 (dbl), k_1033
+    ##   (dbl), k_1034 (dbl), k_1035 (dbl), k_1036 (dbl), k_1037 (dbl), k_1038
+    ##   (dbl), k_1039 (dbl), k_1040 (dbl)
     ```
 
 ## Ćwiczenie 2
-Przeprowadźmy jakieś operacje na pobranych danych:
 
-1. Bardzo często interesuje nas wynik ucznia z całego egzaminu, a więc musimy zsumować punktację za wszystkie zadania. Do tego celu służy funkcja `zsumuj_punkty()` (pomoc: `?zsumuj_punkty`).
+Obliczmy sumę punktów dla każdego ucznia i wyświetlmy histogram wyników.
+
+1. Aby zsumować punkty dla każdego ucznia użyjemy finkcji `zsumuj_punkty()` (pomoc: `?zsumuj_punkty`).
 
     Jej składnia jest następująca:
     `zsumuj_punkty(dane, usunKryteria = TRUE)`  
@@ -84,380 +89,362 @@ Przeprowadźmy jakieś operacje na pobranych danych:
     
     
     ```r
-    gmm14.surowe.sumy = zsumuj_punkty(gmm14.surowe)
-    head(gmm14.surowe.sumy)
+    gmp11_surowe_sumy = gmp11_surowe %>%
+      zsumuj_punkty()
+    head(gmp11_surowe_sumy)
     ```
     
     ```
     ## Source: local data frame [6 x 5]
     ## 
-    ##   id_obserwacji id_testu id_szkoly  rok wynik
-    ## 1      17233868     1596     14040 2014     4
-    ## 2      17233870     1596     14040 2014     5
-    ## 3      17233871     1596     14040 2014     4
-    ## 4       3099719     1596     14040 2014     8
-    ## 5      17233872     1596     14040 2014     6
-    ## 6      17233875     1596     14053 2014     8
+    ##   id_obserwacji id_testu id_szkoly   rok wynik
+    ##           (int)    (int)     (int) (dbl) (dbl)
+    ## 1       1876177      871     15347  2011    13
+    ## 2       2301664      871     16020  2011     4
+    ## 3       1873968      871     14415  2011    17
+    ## 4       2301665      871     14615  2011    11
+    ## 5       2301666      871     17497  2011    20
+    ## 6       2301667      871     17771  2011     7
     ```
 
     b) Dodajmy zmienną zawierającą sumy punktów uczniów do pobranych danych z matematyki:
 
     
     ```r
-    gmm14.surowe = zsumuj_punkty(gmm14.surowe, FALSE)
-    head(gmm14.surowe)
+    gmp11_surowe = gmp11_surowe %>%
+      zsumuj_punkty(FALSE)
+    head(gmp11_surowe)
     ```
     
     ```
-    ## Source: local data frame [6 x 28]
+    ## Source: local data frame [6 x 51]
     ## 
-    ##   id_obserwacji id_testu id_szkoly  rok k_7424 k_7425 k_7426 k_7427 k_7428
-    ## 1      17233868     1596     14040 2014      0      0      0      0      1
-    ## 2      17233870     1596     14040 2014      0      1      1      0      0
-    ## 3      17233871     1596     14040 2014      1      0      0      1      0
-    ## 4       3099719     1596     14040 2014      1      0      1      0      0
-    ## 5      17233872     1596     14040 2014      0      0      0      1      1
-    ## 6      17233875     1596     14053 2014      1      0      0      0      0
-    ## Variables not shown: k_7429 (dbl), k_7430 (dbl), k_7431 (dbl), k_7432
-    ##   (dbl), k_7433 (dbl), k_7434 (dbl), k_7435 (dbl), k_7436 (dbl), k_7437
-    ##   (dbl), k_7438 (dbl), k_7439 (dbl), k_7440 (dbl), k_7441 (dbl), k_7442
-    ##   (dbl), k_7443 (dbl), k_7444 (dbl), k_7445 (dbl), k_7446 (dbl), wynik
-    ##   (dbl)
+    ##   id_obserwacji id_testu id_szkoly   rok k_995 k_996 k_997 k_998 k_999
+    ##           (int)    (int)     (int) (dbl) (dbl) (dbl) (dbl) (dbl) (dbl)
+    ## 1       1876177      871     15347  2011     0     1     0     0     0
+    ## 2       2301664      871     16020  2011     1     0     0     0     0
+    ## 3       1873968      871     14415  2011     0     0     0     1     0
+    ## 4       2301665      871     14615  2011     0     0     0     1     1
+    ## 5       2301666      871     17497  2011     1     0     0     0     0
+    ## 6       2301667      871     17771  2011     0     0     0     0     0
+    ## Variables not shown: k_1000 (dbl), k_1001 (dbl), k_1002 (dbl), k_1003
+    ##   (dbl), k_1004 (dbl), k_1005 (dbl), k_1006 (dbl), k_1007 (dbl), k_1008
+    ##   (dbl), k_1009 (dbl), k_1010 (dbl), k_1011 (dbl), k_1012 (dbl), k_1013
+    ##   (dbl), k_1014 (dbl), k_1015 (dbl), k_1016 (dbl), k_1017 (dbl), k_1018
+    ##   (dbl), k_1019 (dbl), k_1020 (dbl), k_1021 (dbl), k_1022 (dbl), k_1023
+    ##   (dbl), k_1024 (dbl), k_1025 (dbl), k_1026 (dbl), k_1027 (dbl), k_1028
+    ##   (dbl), k_1029 (dbl), k_1030 (dbl), k_1031 (dbl), k_1032 (dbl), k_1033
+    ##   (dbl), k_1034 (dbl), k_1035 (dbl), k_1036 (dbl), k_1037 (dbl), k_1038
+    ##   (dbl), k_1039 (dbl), k_1040 (dbl), wynik (dbl)
     ```
 
-2. Stwórzmy histogram zsumowanych wyników:
-    a) za pomocą podstawowej funkcji `hist()`:
-
+2. Narysujmy histogram sum punktów. W tym celu użyjemy funkcji `ggplot()` oraz `geom_histogram()`
     
     ```r
-    hist(gmm14.surowe.sumy$wynik, col = "orange", main = "hist()", xlab = "wyniki", ylab = "częstość")
+    gmp11_surowe_sumy %>% 
+      ggplot(aes(wynik)) + 
+      geom_histogram(binwidth = 1)
     ```
     
-    ![plot of chunk unnamed-chunk-5](figure/unnamed-chunk-51.png) 
-    
-    ```r
-    # alternatywnie ze składnią pakietu dplyr konieczne jest wyłuskanie wartości z wybranej kolumny
-    gmm14.surowe.sumy %>% select(wynik) %>% .[[1]] %>% hist(col = "blue", main = "hist()", xlab = "wyniki", ylab = "częstość")
-    ```
-    
-    ![plot of chunk unnamed-chunk-5](figure/unnamed-chunk-52.png) 
-    
-    ```r
-    # lub bez użycia funkcji select()
-    gmm14.surowe.sumy %>% .[["wynik"]] %>% hist(col = "red", main = "hist()", xlab = "wyniki", ylab = "częstość")
-    ```
-    
-    ![plot of chunk unnamed-chunk-5](figure/unnamed-chunk-53.png) 
-
-    b) za pomocą funkcji `qplot()` z biblioteki *ggplot2*:
-
-    
-    ```r
-    # kolor musimy zdefiniować poprzez funkcję I()
-    gmm14.surowe.sumy %>% qplot(wynik, data = ., fill = I("orange"), main = "qplot()", xlab = "wyniki", ylab = "częstość")
-    ```
-    
-    ```
-    ## stat_bin: binwidth defaulted to range/30. Use 'binwidth = x' to adjust this.
-    ```
-    
-    ![plot of chunk unnamed-chunk-6](figure/unnamed-chunk-61.png) 
-    
-    ```r
-    # można porównać z wynikiem bez użycia funkcji I()
-    gmm14.surowe.sumy %>% qplot(wynik, data = ., fill = "orange", main = "qplot()", xlab = "wyniki", ylab = "częstość")
-    ```
-    
-    ```
-    ## stat_bin: binwidth defaulted to range/30. Use 'binwidth = x' to adjust this.
-    ```
-    
-    ![plot of chunk unnamed-chunk-6](figure/unnamed-chunk-62.png) 
-
-        * Wykresy wyglądają "dziwnie", otrzymaliśmy informację o parametrze *binwidth* ("koszyku"). Co się stało?
-    c) za pomocą funkcji `ggplot()` z biblioteki *ggplot2*:
-    
-    
-    ```r
-    # dodatkowo ustawiamy szerokość "koszyków"
-    gmm14.surowe.sumy %>% ggplot(aes(wynik)) + geom_histogram(fill = "orange", binwidth = 1) + ggtitle("ggplot()") + xlab("wyniki") + ylab("częstość")
-    ```
-    
-    ![plot of chunk unnamed-chunk-7](figure/unnamed-chunk-71.png) 
-    
-    ```r
-    # szerokość "koszyków" można ustawić również w funkcji qplot()
-    gmm14.surowe.sumy %>% qplot(wynik, data = ., fill = I("orange"), binwidth = 1, main = "qplot()", xlab = "wyniki", ylab = "częstość")
-    ```
-    
-    ![plot of chunk unnamed-chunk-7](figure/unnamed-chunk-72.png) 
-    
-    ```r
-    # i funkcji hist()
-    hist(gmm14.surowe.sumy$wynik, col = "orange", main = "hist()", xlab = "wyniki", ylab = "częstość", breaks = 10)
-    ```
-    
-    ![plot of chunk unnamed-chunk-7](figure/unnamed-chunk-73.png) 
-
-        * Czy ma znaczenie, którego obiektu użyjemy: `gmm14.surowe.sumy` czy `gmm14.surowe`?
+    ![plot of chunk unnamed-chunk-4](figure/unnamed-chunk-4-1.png) 
 
 ## Ćwiczenie 3
-Pobierzmy dystraktory z przyrody z egzaminu gimnazjalnego z 2014 roku:
 
-1. Sprawdzamy, jaki to rodzaj i część egzaminu - http://zpd.ibe.edu.pl/doku.php?id=czesci_egzaminu  
-    * [ZAAWANSOWANE] możemy to samo uzyskać za pomocą bazy;  
-    znajduje się w niej tabela **sl_czesci_egzaminow**, która zawiera potrzebne nam informacje;  
-    pobieramy z niej dane i filtrujemy tylko dane dotyczące egzaminu gimnazjalnego:
-        
-        ```r
-        czesci = tbl(src, "sl_czesci_egzaminow") %>% collect() #pobieramy tabelę z częściami egzaminów
-        head(czesci) #wyświetlamy kilka wierszy pobranej tabeli
-        ```
-        
-        ```
-        ## Source: local data frame [6 x 4]
-        ## 
-        ##       rodzaj_egzaminu            czesc_egzaminu prefiks priorytet_id
-        ## 1          sprawdzian                                 s           10
-        ## 2 egzamin gimnazjalny            historia i WOS    gh_h            1
-        ## 3 egzamin gimnazjalny             humanistyczna      gh            2
-        ## 4 egzamin gimnazjalny                 j. polski    gh_p            3
-        ## 5 egzamin gimnazjalny matematyczno-przyrodnicza      gm            4
-        ## 6 egzamin gimnazjalny                matematyka    gm_m            5
-        ```
-        
-        ```r
-        czesci %>% filter(rodzaj_egzaminu == "egzamin gimnazjalny") #filtrujemy tylko części dla egzaminu gimnazjalnego
-        ```
-        
-        ```
-        ## Source: local data frame [7 x 4]
-        ## 
-        ##       rodzaj_egzaminu            czesc_egzaminu prefiks priorytet_id
-        ## 1 egzamin gimnazjalny            historia i WOS    gh_h            1
-        ## 2 egzamin gimnazjalny             humanistyczna      gh            2
-        ## 3 egzamin gimnazjalny                 j. polski    gh_p            3
-        ## 4 egzamin gimnazjalny matematyczno-przyrodnicza      gm            4
-        ## 5 egzamin gimnazjalny                matematyka    gm_m            5
-        ## 6 egzamin gimnazjalny   przedmioty przyrodnicze    gm_p            6
-        ## 7 egzamin gimnazjalny  j. angielski rozszerzona  gang_r            7
-        ```
-2. Sprawdzamy, czy będą to *dane EWD* czy *dane PAOU* - http://zpd.ibe.edu.pl/doku.php?id=obazie
-3. Pobieramy dane:
+Dla tego samego egzaminu pobierzmy dane w dystraktorach wraz z dołączonymi informacjami kontekstowymi z grupy danych ![uczniowieTesty](http://zpd.ibe.edu.pl/doku.php?id=r_gr_uczniowieTesty):
 
     
     ```r
-        # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
-        gmp14.surowe.dys = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "przedmioty przyrodnicze", 2014, TRUE, FALSE) %>% collect()
-        head(gmp14.surowe.dys)
+    # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
+    gmp11_surowe_dys = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyka", 2013, TRUE, FALSE) %>%
+      inner_join(pobierz_dane_uczniowie_testy(src)) %>% 
+      collect()
+    ```
+    
+    ```
+    ## Warning in pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny",
+    ## "matematyka", : Pobierasz niezbuforowane dane!
+    ```
+    
+    ```
+    ## Joining by: c("id_obserwacji", "id_testu", "id_szkoly", "rok")
+    ```
+    
+    ```r
+    head(gmp11_surowe_dys)
     ```
     
     ```
     ## Source: local data frame [6 x 32]
     ## 
-    ##   id_obserwacji id_testu id_szkoly  rok k_7447 k_7448 k_7449 k_7450 k_7451
-    ## 1      17233868     1598     14040 2014      1      2      3      2      1
-    ## 2      17233869     1598     14040 2014      4      3      2      1      3
-    ## 3       3099719     1598     14040 2014      2      1      2      3      3
-    ## 4      17233873     1598     14047 2014      1      1      3      3      3
-    ## 5      17233874     1598     14048 2014      1      2      1      3      4
-    ## 6       2871030     1598     14049 2014      2      3      1      4      3
-    ## Variables not shown: k_7452 (dbl), k_7453 (dbl), k_7454 (dbl), k_7455
-    ##   (dbl), k_7456 (dbl), k_7457 (dbl), k_7458 (dbl), k_7459 (dbl), k_7460
-    ##   (dbl), k_7461 (dbl), k_7462 (dbl), k_7463 (dbl), k_7464 (dbl), k_7465
-    ##   (dbl), k_7466 (dbl), k_7467 (dbl), k_7468 (dbl), k_7469 (dbl), k_7470
-    ##   (dbl), k_7471 (dbl), k_7472 (dbl), k_7473 (dbl), k_7474 (dbl)
+    ##   id_obserwacji id_testu id_szkoly   rok k_4129 k_4130 k_4131 k_4132
+    ##           (int)    (int)     (int) (dbl)  (int)  (int)  (int)  (int)
+    ## 1       3095157     1481     19812  2013      3      4      3      2
+    ## 2       2709340     1481     31174  2013      3      2      2      2
+    ## 3       3095159     1481     19250  2013      2      4      1      2
+    ## 4       3095162     1481     19270  2013      3      4      4      2
+    ## 5       3095163     1481     19276  2013      3      4      3      2
+    ## 6       3095167     1481     19288  2013      2      1      4      1
+    ## Variables not shown: k_4133 (int), k_4134 (int), k_4135 (int), k_4136
+    ##   (int), k_4137 (int), k_4138 (int), k_4139 (int), k_4140 (int), k_4141
+    ##   (int), k_4142 (int), k_4143 (int), k_4144 (int), k_4145 (int), k_4146
+    ##   (int), k_4147 (int), k_4148 (int), k_4149 (int), k_4150 (int), k_4151
+    ##   (int), dysleksja (lgl), laureat (lgl), pop_podejscie (chr), oke (chr),
+    ##   zrodlo (chr)
     ```
 
 ## Ćwiczenie 4
-Wyświetlmy tabelę częstości z wyborami odpowiedzi dla jakiegoś zadania:
 
-1. Sprawdzamy, jaki jest identyfikator zadania, które nas interesuje w wyszukiwarce zadań - http://zpd.ibe.edu.pl/doku.php?id=bazatestypytania
-2. Wyświetlmy tabelę częstości dla wybranego zadania:
+Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zadaniu.
+
+1. Sprawdzamy, jaki jest identyfikator zadania, które nas interesuje w wyszukiwarce zadań - http://zpd.ibe.edu.pl/doku.php?id=bazatestypytania [k_4129]
+2. Wyświetlmy tabelę częstości:
 
     
     ```r
-    gmp14.surowe.dys %>% select(k_7447) %>% table()
+    gmp11_surowe_dys %>% 
+      select(k_4129) %>% 
+      table()
     ```
     
     ```
-    ## gmp14.surowe.dys %>% select(k_7447)
+    ## .
     ##     -2     -1      1      2      3      4 
-    ##     68    445 109902 114274  71648  66412
+    ##      8    591  32907 158919 157064  30144
     ```
 
-    * Znaczenie kodów odpowiedzi możemy sprawdzić pod adresem http://zpd.ibe.edu.pl/doku.php?id=obazie
-    * Czy utworzona tabela jest poprawna?
-3. Wyświetlmy tabelę częstości dla wybranego zadania w podziale na wersje testu i tylko poprawne zaznaczenia:
+3. Porównując wyniki z treścią arkusza wygodniej byłoby operować na rzeczywistych kodach odpowiedzi. W celu "odkodowania" dystraktorów możemy użyć funkcji `odkoduj_dystraktory()`:
 
     
     ```r
-    gmp14.surowe.dys %>% select(id_testu, k_7447) %>% filter(k_7447 > 0) %>% table()
+    gmp11_surowe_dys %>% 
+      select(k_4129) %>% 
+      odkoduj_dystraktory(src) %>% 
+      table()
     ```
     
     ```
-    ##         k_7447
-    ## id_testu     1     2     3     4
-    ##     1598 23907 88985 35777 33164
-    ##     1599 85995 25289 35871 33248
+    ## .
+    ##     -1     -2      A      B      C      D 
+    ##    591      8  32907 158919 157064  30144
     ```
 
-    * Wersje testu możemy sprawdzić również pod adresem http://zpd.ibe.edu.pl/doku.php?id=bazatestypytania
-
-    * [ZAAWANSOWANE] możemy użyć tylko składni i funkcji biblioteki *dplyr*;  
-    oprócz częstości dodatkowo obliczymy procenty:
-    
+4. Wykonajmy te same analizy w podziale na wersję arkusza. W tym celu dołączymy informację o arkuszu z grupy danych ![testy](http://zpd.ibe.edu.pl/doku.php?id=r_gr_testy)
     
     ```r
-    gmp14.surowe.dys %>% group_by(id_testu, k_7447) %>% filter(k_7447 > 0) %>% summarize(n = n()) %>% mutate(proc = n / sum(n))
+    testy = pobierz_testy(src) %>%
+      select(id_testu, arkusz) %>%
+      collect()
+    gmp11_surowe_dys = gmp11_surowe_dys %>%
+      inner_join(testy)
     ```
     
     ```
-    ## Source: local data frame [8 x 4]
-    ## Groups: id_testu
-    ## 
-    ##   id_testu k_7447     n   proc
-    ## 1     1598      1 23907 0.1315
-    ## 2     1598      2 88985 0.4894
-    ## 3     1598      3 35777 0.1968
-    ## 4     1598      4 33164 0.1824
-    ## 5     1599      1 85995 0.4767
-    ## 6     1599      2 25289 0.1402
-    ## 7     1599      3 35871 0.1988
-    ## 8     1599      4 33248 0.1843
+    ## Joining by: "id_testu"
+    ```
+    
+    ```r
+    gmp11_surowe_dys %>%
+      select(id_testu, k_4129) %>% 
+      odkoduj_dystraktory(src) %>% 
+      table()
+    ```
+    
+    ```
+    ##         k_4129
+    ## id_testu    -1    -2     A     B     C     D
+    ##     1481   273     5 18865 67768 81372  9935
+    ##     1482   318     3 14042 91151 75692 20209
+    ```
+
+5. Nasze analizy zakłócane są jeszcze przez laureatów - jako że wszystkim laureatom przypisywana jest wersja A arkusza sztucznie zawyżają oni częstośc występowania poprawnej odpowiedzi w wersji A arkusza. Usuńmy ich zatem z naszej analizy:
+
+    
+    ```r
+    gmp11_surowe_dys %>%
+      filter(laureat == FALSE) %>%
+      select(id_testu, k_4129) %>% 
+      odkoduj_dystraktory(src) %>% 
+      table()
+    ```
+    
+    ```
+    ##         k_4129
+    ## id_testu    -1    -2     A     B     C     D
+    ##     1481   270     4 18760 67519 79059  9872
+    ##     1482   316     3 13938 90470 75494 20112
     ```
 
 # Normalizacja ekwikwantylowa
 
-Mając dane ze zsumowanymi punktami możemy dokonać normalizacji ekwikwantylowej.
+Narysujmy jeszcze raz histogram sum punktów:
 
-W tym celu korzystamy z funkcji `normalizuj_ekwikwantylowo()` (pomoc: `?normalizuj_ekwikwantylowo`).
-    Jej składnia jest następująca:
-    `normalizuj_ekwikwantylowo(dane, src = NULL, kolWynik = "wynik", idSkali = NULL, ...)`  
-    argumenty:
-    
-    * _dane_ - ramka danych zawierająca wyniki  
-    * _src_ - uchwyt źródła danych dplyr-a (gdy normalizacja na podstawie norm w bazie)  
-    * _kolWynik_ - nazwa kolumny zawierającej wyniki  
-    * _idSkali_ - skala, której norma z bazy ma zostać zastosowana  
-    * _..._ - ew. parametry funkcji normy_ekwikwantylowe() (gdy normalizacja na podstawie danych)  
 
-Dostępne są dwie metody:
+```r
+gmp11_surowe_sumy %>% 
+  ggplot(aes(wynik)) + 
+  geom_histogram(binwidth = 1)
+```
 
-* z normami wyliczanymi na podstawie danych (domyślnie),
-* z normami wczytanymi z bazy (wyliczonymi na potrzeby *Kalkulatora EWD*).
+![plot of chunk unnamed-chunk-9](figure/unnamed-chunk-9-1.png) 
+
+Odbiega on nieco od rokładu normalnego. Co gorsza, dla innych lat rozkład wyników może mieć (i w istocie tak się dzieje) istotnie różny kształt. Powoduje to, że nie jest metodologicznie poprawne porównywanie między sobą wyników uczniów pochodzących z egzaminów z różnych lat. Najprostszym sposobem poradzenia sobie z tym problemem jest założenie, że rozkład umiejętności w populacji uczniów jest stały między latami, a obserwowane różnice w rozkładzie sum punktów mają źródło jedynie w zróżnicowaniu właściwości pomiarowych egzaminów w poszczególnych latach. Przyjmując takie założenie możemy dokonać normalizacji ekwikwantylowej wyników i w ten sposób uzyskać znormalizowane, porównywalne między latami, wyniki uczniów. 
 
 ## Ćwiczenie 5
-Wyliczmy normy z danych:
+
+W celu ekwikwantylowego znormalizowania wyników uczniów użyjemy funkcji `normalizuj()`. Przekształca ona sumy punktów na wartości znormalizowane o średniej 100 i odchyleniu standardowym 15 (co można zmienić - patrz `?normalizuj` oraz `?normy_ekwikwantylowe`).
 
 
 ```r
-gmm14.surowe.sumy = normalizuj_ekwikwantylowo(gmm14.surowe.sumy)
-```
-
-```
-## Joining by: "wynik"
-```
-
-```r
-head(gmm14.surowe.sumy)
+gmp11_surowe_norm = gmp11_surowe_sumy %>%
+  normalizuj()
+head(gmp11_surowe_norm)
 ```
 
 ```
 ##   id_obserwacji id_testu id_szkoly  rok wynik wynik_norm
-## 1      17233868     1596     14040 2014     4      77.79
-## 2      17233870     1596     14040 2014     5      81.72
-## 3      17233871     1596     14040 2014     4      77.79
-## 4       3099719     1596     14040 2014     8      90.56
-## 5      17233872     1596     14040 2014     6      85.07
-## 6      17233875     1596     14053 2014     8      90.56
+## 1       1876177      871     15347 2011    13   83.08106
+## 2       2301664      871     16020 2011     4   53.16476
+## 3       1873968      871     14415 2011    17   91.23555
+## 4       2301665      871     14615 2011    11   77.97892
+## 5       2301666      871     17497 2011    20   96.17470
+## 6       2301667      871     17771 2011     7   65.25038
 ```
 
+Histogram wyników po normalizacji:
+
+
+```r
+gmp11_surowe_norm %>% 
+  ggplot(aes(wynik_norm)) + 
+  geom_histogram(binwidth = 1)
+```
+
+![plot of chunk unnamed-chunk-11](figure/unnamed-chunk-11-1.png) 
+
+# Normy zapisane w bazie
+
+Drugim sposobem normalizacji danych jest wykorzystanie norm zapisanych w bazie. Mają one tą przewagę nad prostą normalizacją ekwikwantylową, że powstały na podstawie bardziej zaawansowanych analiz statystycznych, nakładających mniej arbitralne założenia. 
+
+Dwie kategorie norm dostępnych w bazie to:
+
+* normy używane w Kalkulatorze EWD, przekształcające wynik surowy na wynik na skali o średniej 100 i odchyleniu standardowym 15
+* normy przygotowane na podstawie badań zrównujących, przekształcające wynik surowy na wynik surowy danego egzaminu w roku 2012
+
 ## Ćwiczenie 6
-Wyliczmy normy z Kalkulatora EWD.
 
-Zastosowanie norm z Kalkulatora EWD wymaga zastosowania *skali*.
-*Skala* opisuje przekształcenia danych takiej jak sumowanie kryteriów oceny czy skracanie skal punktowych.
-Musimy zatem:
+Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a następnie normę zrównującą. W tym celu:
 
-1. Znaleźć stosowną skalę za pomocą funkcji `pobierz_skale()`.
+1. Wyszukajmy normy korzystając z grupy danych ![skale](http://zpd.ibe.edu.pl/doku.php?id=r_gr_skale) - norma identyfikowana jest przez trójkę identyfikatorów *id_skali*, *skalowanie* oraz *grupę*
 
     
     ```r
-    # 1. wyszukujemy skalę
-    pobierz_skale(src) %>%
-      filter(normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014)
+    normy = pobierz_skale(src) %>%
+      filter(posiada_normy == TRUE, rodzaj_egzaminu == 'egzamin gimnazjalny', czesc_egzaminu == 'matematyczno-przyrodnicza', rok == 2011) %>%
+      collect()
+    normy
     ```
     
     ```
-    ## Source: postgres 9.4.1 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
-    ## From: <derived table> [?? x 17]
-    ## Filter: normy_ekwikwantylowe == TRUE, rodzaj_egzaminu == "egzamin
-    ##   gimnazjalny", czesc_egzaminu == "matematyka", rok == 2014 
+    ## Source: local data frame [9 x 17]
     ## 
-    ##    id_skali opis_skali   nazwa_skali rodzaj_skali skala_do_prezentacji
-    ## 1       723            ewd;gm_m;2014          ewd                 TRUE
-    ## 2       722              ewd;gm;2014          ewd                 TRUE
-    ## 3       723            ewd;gm_m;2014          ewd                 TRUE
-    ## 4       722              ewd;gm;2014          ewd                 TRUE
-    ## ..      ...        ...           ...          ...                  ...
+    ##   id_skali   opis_skali rodzaj_skali skala_do_prezentacji
+    ##      (int)        (chr)        (chr)                (lgl)
+    ## 1     1012 ewd;gmR;2011          ewd                 TRUE
+    ## 2     1012 ewd;gmR;2011          ewd                 TRUE
+    ## 3     1012 ewd;gmR;2011          ewd                 TRUE
+    ## 4      827 paou;gm;2011  zrównywanie                 TRUE
+    ## 5      827 paou;gm;2011  zrównywanie                 TRUE
+    ## 6      827 paou;gm;2011  zrównywanie                 TRUE
+    ## 7     1012 ewd;gmR;2011          ewd                 TRUE
+    ## 8     1012 ewd;gmR;2011          ewd                 TRUE
+    ## 9     1012 ewd;gmR;2011          ewd                 TRUE
     ## Variables not shown: rodzaj_egzaminu (chr), czesc_egzaminu (chr), id_testu
     ##   (int), rok (dbl), skalowanie (int), opis_skalowania (chr), estymacja
     ##   (chr), data_skalowania (date), skalowanie_do_prezentacji (lgl),
-    ##   normy_ekwikwantylowe (lgl), posiada_eap (lgl), posiada_pv (lgl)
+    ##   posiada_normy (lgl), posiada_eap (lgl), posiada_pv (lgl), grupa (chr)
     ```
-    Spośród wyświetlonych skal nas interesuje skala 723 (dotyczy tylko części *gm_m* - patrz kolumna *nazwa_skali*)
-
-2. Znormalizować wyniki.
-
+    
+    Ograniczmy się do wyświetlenia jedynie tych informacji, które będą nam przydatne:
     
     ```r
-    # 2. normalizujemy (dodatkowo zmieniając nazwę poprzedniej normalizacji, żeby móc porównać wyniki)
-    gmm14.surowe.sumy = gmm14.surowe.sumy %>% rename(wynik_norm_dane = wynik_norm) %>% normalizuj_ekwikwantylowo(src, idSkali = 723)
+    normy %>% 
+      select(id_skali, skalowanie, grupa, opis_skali, opis_skalowania) %>%
+      distinct()
     ```
     
     ```
-    ## Joining by: "wynik"
+    ## Source: local data frame [3 x 5]
+    ## 
+    ##   id_skali skalowanie grupa   opis_skali
+    ##      (int)      (int) (chr)        (chr)
+    ## 1     1012          1       ewd;gmR;2011
+    ## 2      827          2       paou;gm;2011
+    ## 3     1012          2       ewd;gmR;2011
+    ## Variables not shown: opis_skalowania (chr)
     ```
+
+2. Skorzystajmy z funkcji `normalizuj()`, ale z nieco inną parametryzacją niż przy wyliczaniu norm ekwikwantylowych na podstawie danych:
+
+    `normalizuj(dane, src, kolWynik = 'wynik', idSkali = NULL, skalowanie = NULL)`
+    argumenty:
+    
+    * _dane_ - wyniki egzaminu (bądź testu) z obliczonymi sumami punktów (np. funkcją `zsumuj_punkty()`)
+    * _src_ - uchwyt źródła danych dplyr-a (zwrócony przez funkcję `polacz()`)
+    * _kolWynik_ - nazwa zmiennej z sumą punktów (wartość domyślna pasuje do zmiennej tworzonej przez funkcję `zsumuj_punkty()`)
+    * _idSkali_ - identyfikator skali, z której normę chcemy zastosować
+    * _skalowanie_ - identyfikator skalowania, z którego normę chcemy zastosować
+
+    + Na początek zastosujmy normę z kalkulatora EWD - id_skali 1012, skalowanie 2, grupa ''
+        
+        ```r
+        gmp11_norm_kalk = gmp11_surowe_sumy %>% 
+          normalizuj(src, 'wynik', 1012, 2, '')
+        ```
+        
+    + Następnie zastosujmy normę zrównującą - id_skali 827, skalowanie 2, grupa ''
+        
+        ```r
+        gmp11_norm_zrwm = gmp11_surowe_sumy %>% 
+          normalizuj(src, 'wynik', 827, 2, '')
+        ```
+3. Porównajmy wszystkie trzy rozkłady (surowy, znormalizowany normą z kalkulatora EWD oraz normą zrównującą):
     
     ```r
-    head(gmm14.surowe.sumy)
+    # wyniki surowe
+    gmp11_surowe_sumy %>% 
+      ggplot(aes(wynik)) + 
+      geom_histogram(binwidth = 1)
     ```
     
+    ![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-16-1.png) 
+    
+    ```r
+    # norma z kalkulatora EWD
+    gmp11_norm_kalk %>% 
+      ggplot(aes(wynik_norm)) + 
+      geom_histogram(binwidth = 0.1)
     ```
-    ##   id_obserwacji id_testu id_szkoly  rok wynik wynik_norm_dane wynik_norm
-    ## 1      17233868     1596     14040 2014     4           77.79      77.08
-    ## 2      17233870     1596     14040 2014     5           81.72      81.01
-    ## 3      17233871     1596     14040 2014     4           77.79      77.08
-    ## 4       3099719     1596     14040 2014     8           90.56      89.95
-    ## 5      17233872     1596     14040 2014     6           85.07      84.39
-    ## 6      17233875     1596     14053 2014     8           90.56      89.95
+    
+    ![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-16-2.png) 
+    
+    ```r
+    # norma zrównująca
+    gmp11_norm_zrwm %>% 
+      ggplot(aes(wynik_norm)) + 
+      geom_histogram(binwidth = 1)
     ```
+    
+    ![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-16-3.png) 
 
-Porównajmy wyniki przed i po normalizacji:
-
-```r
-# wyniki surowe
-gmm14.surowe.sumy %>% ggplot(aes(wynik)) + 
-  geom_density(color = "orange", size = 3, adjust = 2)
-```
-
-![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-161.png) 
-
-```r
-# porównanie wyników znormalizowanych
-gmm14.surowe.sumy %>% ggplot() +
-  geom_density(aes(wynik_norm_dane), color = "orange", size = 3, adjust = 2) +
-  geom_density(aes(wynik_norm), color = "blue", size = 3, adjust = 2)
-```
-
-![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-162.png) 
+    Dziwny pik w danych znormalizowanych normą zrównującą wynika z faktu, że dwie częste sumy punktów z roku 2011 (17 i 18 punktów) odpowiadają wg tej normy takiemu samemu wynikowi (20 punktów) w roku 2012. Z kolei ze względu na większą liczbę punktów możliwą do uzyskania w roku 2012 w sposób naturalny w rozkładzie przeskalowanym występują luki.
+    
+    Z kolei dla danych znormalizowanych normą z kalkulatora EWD widzimy, że mają one średnią 0 i odchylenie stardowe 1, zaś lekko skośny rozkład wyników surowych został w jej wypadku zachowany.
 
 # Pomijanie uczniów przystępujących wielokrotnie do egzaminu
 
 Czasami (w wypadku EWD na ogół) interesować mogą nas tylko uczniowie piszący dany egzamin po raz pierwszy (na wyjściu) lub ostatni (na wejściu).
 
-Do ich odfiltrowywania służy funkcja `filtruj_przystapienia()` (pomoc: `?filtruj_przystapienia`). Dla wskazanego *rodzaju egzaminu* (lub tylko dla wybranej *części egzaminu*) oraz określenia z jakiego źródła (EWD/PAOU) mają pochodzić dane, zwraca ona zbiór zawierający jedynie pierwsze lub ostatnie przystąpienia uczniów do danego egzaminu.
+Do ich odfiltrowywania służy funkcja `filtruj_przystapienia()` (pomoc: `?filtruj_przystapienia`). Dla wskazanego *rodzaju egzaminu* (lub tylko dla wybranej *części egzaminu*) oraz określenia z jakiego źródła (EWD/ZAOU) mają pochodzić dane, zwraca ona zbiór zawierający jedynie pierwsze lub ostatnie przystąpienia uczniów do danego egzaminu.
 
 Jej składnia jest następująca:  
 `filtruj_przystapienia(src, pierwsze, rodzajEgzaminu, czescEgzaminu = NULL, czyEwd, obserwacje = NULL)`  
@@ -472,15 +459,16 @@ argumenty:
 
 Za pomocą złączenia *inner_join* lub filtrowania *semi_join* można odfiltrować pożądane wyniki egzaminu lub oszacowania umiejętności uczniów.
 
-Złączmy przygotowane powyżej sumy punktów z informacjami o pierwszym przystąpieniu do egzaminu gimnazjalnego:
-* sprawdzając przystąpienia tylko w obrębie części egzaminu *matematyka*,
+Złączmy obliczone powyżej sumy punktów z informacjami o pierwszym przystąpieniu do egzaminu gimnazjalnego:
+
+* sprawdzając przystąpienia tylko w obrębie części *matematyczno-przyrodniczej* egzanuby,
 * sprawdzając przystąpienia w obrębie całego egzaminu gimnazjalnego.
 
 W obydwu wypadkach dla *danych EWD*, bo właśnie na takich danych mamy policzone sumy punktów.
 
 ```r
 # UWAGA! Wykonywanie tych poleceń może zająć kilka minut.
-filtrMat = filtruj_przystapienia(src, TRUE, "egzamin gimnazjalny", "matematyka", TRUE) %>% collect()
+filtrMat = filtruj_przystapienia(src, TRUE, "egzamin gimnazjalny", "matematyczno-przyrodnicza", TRUE) %>% collect()
 filtrGim = filtruj_przystapienia(src, TRUE, "egzamin gimnazjalny", NULL, TRUE) %>% collect()
 head(filtrMat)
 ```
@@ -488,13 +476,15 @@ head(filtrMat)
 ```
 ## Source: local data frame [6 x 5]
 ## 
-##   id_obserwacji dane_ewd     rodzaj_egzaminu czesc_egzaminu  rok
-## 1      16035244     TRUE egzamin gimnazjalny     matematyka 2014
-## 2      15947372     TRUE egzamin gimnazjalny     matematyka 2014
-## 3      15785410     TRUE egzamin gimnazjalny     matematyka 2014
-## 4       2949104     TRUE egzamin gimnazjalny     matematyka 2012
-## 5       3079171     TRUE egzamin gimnazjalny     matematyka 2012
-## 6       3322878     TRUE egzamin gimnazjalny     matematyka 2013
+##   id_obserwacji dane_ewd     rodzaj_egzaminu            czesc_egzaminu
+##           (int)    (lgl)               (chr)                     (chr)
+## 1       1500842     TRUE egzamin gimnazjalny matematyczno-przyrodnicza
+## 2       1323799     TRUE egzamin gimnazjalny matematyczno-przyrodnicza
+## 3       1539466     TRUE egzamin gimnazjalny matematyczno-przyrodnicza
+## 4      16246538     TRUE egzamin gimnazjalny matematyczno-przyrodnicza
+## 5        861952     TRUE egzamin gimnazjalny matematyczno-przyrodnicza
+## 6       3029049     TRUE egzamin gimnazjalny matematyczno-przyrodnicza
+## Variables not shown: rok (dbl)
 ```
 
 ```r
@@ -504,18 +494,20 @@ head(filtrGim)
 ```
 ## Source: local data frame [6 x 4]
 ## 
-##   id_obserwacji dane_ewd     rodzaj_egzaminu  rok
-## 1       3316818     TRUE egzamin gimnazjalny 2013
-## 2       3375654     TRUE egzamin gimnazjalny 2013
-## 3       1297632     TRUE egzamin gimnazjalny 2008
-## 4       3090901     TRUE egzamin gimnazjalny 2012
-## 5       2344626     TRUE egzamin gimnazjalny 2011
-## 6       2808201     TRUE egzamin gimnazjalny 2012
+##   id_obserwacji dane_ewd     rodzaj_egzaminu   rok
+##           (int)    (lgl)               (chr) (dbl)
+## 1       3316818     TRUE egzamin gimnazjalny  2013
+## 2       3375654     TRUE egzamin gimnazjalny  2013
+## 3       3090901     TRUE egzamin gimnazjalny  2012
+## 4       2344626     TRUE egzamin gimnazjalny  2011
+## 5       2391333     TRUE egzamin gimnazjalny  2011
+## 6       2460482     TRUE egzamin gimnazjalny  2011
 ```
 
 ```r
 # filtrujemy
-gmm14.filtrMat = gmm14.surowe.sumy %>% inner_join(filtrMat)
+gmp11_filtrMat = gmp11_surowe_sumy %>% 
+  inner_join(filtrMat)
 ```
 
 ```
@@ -523,7 +515,8 @@ gmm14.filtrMat = gmm14.surowe.sumy %>% inner_join(filtrMat)
 ```
 
 ```r
-gmm14.filtrGim = gmm14.surowe.sumy %>% inner_join(filtrGim)
+gmp11_filtrGim = gmp11_surowe_sumy %>% 
+  inner_join(filtrGim)
 ```
 
 ```
@@ -532,11 +525,11 @@ gmm14.filtrGim = gmm14.surowe.sumy %>% inner_join(filtrGim)
 
 ```r
 # jaka jest różnica w liczbie obserwacji?
-nrow(gmm14.filtrMat) - nrow(gmm14.filtrGim)
+nrow(gmp11_filtrMat) - nrow(gmp11_filtrGim)
 ```
 
 ```
-## [1] 128
+## [1] 27
 ```
 * Z czego wynika różnica w liczbie obserwacji pomiędzy jednym i drugim sposobem filtrowania?
 
@@ -546,53 +539,60 @@ Na wstępie warto zaznaczyć, że **nie wszystkie wyniki egzaminacyjne i oszacow
 
 Złączanie następuje wprost po *id_obserwacji*, więc co najwyżej dane się nie połączą.
 
-Warto jeszcze zauważyć, że złączane zbiory mogą zawierać jednakowo nazywające się kolumny (np. _wynik_, _dysleksja_, itp.), które przed złączeniem należy zmienić im nazwy (np. na *wynik_spr*, *wynik_gh*, *dysleksja_spr*, *dysleksja_gh* itd.).
+Warto jeszcze zauważyć, że złączane zbiory mogą zawierać jednakowo nazywające się kolumny (np. _wynik_, _dysleksja_, itp.), które przed złączeniem należy zmienić im nazwy (np. na *wynik_spr*, *wynik_gh*, *dysleksja_spr*, *dysleksja_gh* itd.). Wynika to z faktu, że złączenie przebiega na podstawie dopasowania wszystkim zmiennych o jednakowych nazwach w obydwu zbiorach, a my chcemy dokonać złączenia jedynie po zmiennej *id_obserwacji*.
 
-Przyłączmy do policzonych sum surowych punktów z egzaminu GMM 2014 wyniki sprawdzianu 2011.
+## Ćwiczenie 7
+
+Przyłączmy do policzonych sum surowych punktów z egzaminu GMP 2011 wyniki sprawdzianu 2008.
 W tym celu musimy:
 
 1. Pobrać wyniki sprawdzianu 2011 z danych EWD (dodatkowo policzymy sumę punktów).
     
     ```r
     # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
-    spr11 = pobierz_wyniki_egzaminu(src, "sprawdzian", "", 2011, TRUE) %>% collect()
-    spr11 = zsumuj_punkty(spr11)
-    head(spr11)
+    spr08 = pobierz_wyniki_egzaminu(src, "sprawdzian", "", 2008, TRUE) %>% 
+      collect()
+    spr08 = zsumuj_punkty(spr08)
+    head(spr08)
     ```
     
     ```
     ## Source: local data frame [6 x 5]
     ## 
-    ##   id_obserwacji id_testu id_szkoly  rok wynik
-    ## 1      15873799      645     32723 2011    19
-    ## 2      15873782      645     32723 2011    23
-    ## 3      15873788      645     32723 2011    24
-    ## 4      15873786      645     32723 2011    17
-    ## 5      15873793      645     32723 2011    29
-    ## 6      15873780      645     32723 2011    31
+    ##   id_obserwacji id_testu id_szkoly   rok wynik
+    ##           (int)    (int)     (int) (dbl) (dbl)
+    ## 1       2320231      618     43963  2008    13
+    ## 2       2320234      618     43963  2008    27
+    ## 3       2320238      618     43963  2008    25
+    ## 4       2320242      618     43963  2008    26
+    ## 5       2320244      618     43963  2008    13
+    ## 6       2320248      618     43963  2008    11
     ```
 2. Zmienić nazwy kolumn.
     
     ```r
-    spr11 = spr11 %>% rename(wynik_spr = wynik, rok_spr = rok, id_testu_spr = id_testu, id_szkoly_spr = id_szkoly)
-    head(spr11)
+    spr08 = spr08 %>% 
+      rename(wynik_spr = wynik, rok_spr = rok, id_testu_spr = id_testu, id_szkoly_spr = id_szkoly)
+    head(spr08)
     ```
     
     ```
     ## Source: local data frame [6 x 5]
     ## 
     ##   id_obserwacji id_testu_spr id_szkoly_spr rok_spr wynik_spr
-    ## 1      15873799          645         32723    2011        19
-    ## 2      15873782          645         32723    2011        23
-    ## 3      15873788          645         32723    2011        24
-    ## 4      15873786          645         32723    2011        17
-    ## 5      15873793          645         32723    2011        29
-    ## 6      15873780          645         32723    2011        31
+    ##           (int)        (int)         (int)   (dbl)     (dbl)
+    ## 1       2320231          618         43963    2008        13
+    ## 2       2320234          618         43963    2008        27
+    ## 3       2320238          618         43963    2008        25
+    ## 4       2320242          618         43963    2008        26
+    ## 5       2320244          618         43963    2008        13
+    ## 6       2320248          618         43963    2008        11
     ```
 3. Połączyć wyniki z obydwu egzaminów.
     
     ```r
-    polaczone = gmm14.surowe.sumy %>% left_join(spr11)
+    polaczone = gmp11_surowe_sumy %>% 
+      left_join(spr08)
     ```
     
     ```
@@ -604,20 +604,17 @@ W tym celu musimy:
     ```
     
     ```
-    ##   id_obserwacji id_testu id_szkoly  rok wynik wynik_norm_dane wynik_norm
-    ## 1      17233868     1596     14040 2014     4           77.79      77.08
-    ## 2      17233870     1596     14040 2014     5           81.72      81.01
-    ## 3      17233871     1596     14040 2014     4           77.79      77.08
-    ## 4       3099719     1596     14040 2014     8           90.56      89.95
-    ## 5      17233872     1596     14040 2014     6           85.07      84.39
-    ## 6      17233875     1596     14053 2014     8           90.56      89.95
-    ##   id_testu_spr id_szkoly_spr rok_spr wynik_spr
-    ## 1           NA            NA      NA        NA
-    ## 2           NA            NA      NA        NA
-    ## 3           NA            NA      NA        NA
-    ## 4           NA            NA      NA        NA
-    ## 5           NA            NA      NA        NA
-    ## 6           NA            NA      NA        NA
+    ## Source: local data frame [6 x 9]
+    ## 
+    ##   id_obserwacji id_testu id_szkoly   rok wynik id_testu_spr id_szkoly_spr
+    ##           (int)    (int)     (int) (dbl) (dbl)        (int)         (int)
+    ## 1       1876177      871     15347  2011    13           NA            NA
+    ## 2       2301664      871     16020  2011     4           NA            NA
+    ## 3       1873968      871     14415  2011    17           NA            NA
+    ## 4       2301665      871     14615  2011    11           NA            NA
+    ## 5       2301666      871     17497  2011    20           NA            NA
+    ## 6       2301667      871     17771  2011     7           NA            NA
+    ## Variables not shown: rok_spr (dbl), wynik_spr (dbl)
     ```
 
 Możemy sprawdzić, dla ilu uczniów połączyliśmy wyniki.
@@ -632,25 +629,20 @@ polaczone %>%
 ## Source: local data frame [2 x 2]
 ## 
 ##   is.na(rok_spr)      n
-## 1          FALSE 335154
-## 2           TRUE  27595
+##            (lgl)  (int)
+## 1          FALSE 376402
+## 2           TRUE  32357
 ```
-Jak widać nie przyłączyło się nieco ponad 27 tys. uczniów (np. o opóźnionym toku kształcenia).
+Jak widać nie przyłączyło się nieco ponad 32 tys. uczniów (np. o opóźnionym toku kształcenia).
 
-## Ćwiczenie 7
-Zróbmy wykres rozrzutu dla wyników obydwu egzaminów.
+Na koniec naryzujmy wykres rozrzutu dla wyników obydwu egzaminów.
 
 
 ```r
 #geom_point() utworzy wykres rozrzutu
-polaczone %>% ggplot(aes(wynik, wynik_spr)) + geom_point()
+polaczone %>% 
+  ggplot(aes(x = wynik, y = wynik_spr, fill = ..density..)) + 
+  stat_density2d(contour = FALSE)
 ```
 
-![plot of chunk unnamed-chunk-23](figure/unnamed-chunk-231.png) 
-
-```r
-#geom_jitter() doda nieco "szumu" do danych
-polaczone %>% ggplot(aes(wynik, wynik_spr)) + geom_jitter()
-```
-
-![plot of chunk unnamed-chunk-23](figure/unnamed-chunk-232.png) 
+![plot of chunk unnamed-chunk-22](figure/unnamed-chunk-22-1.png) 

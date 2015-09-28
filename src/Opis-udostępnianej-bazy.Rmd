@@ -45,6 +45,7 @@ Wyróżnione grupy to:
 * __wyniki__: surowe wyniki egzaminów i testów zrównujących ;
 * __oszacowania__: oszacowania umiejętności uczniów uzyskane w wyniku skalowania IRT;
 * __parametry__: oszacowania parametrów IRT i KTT zadań z egzaminów i testów;
+* __normy__: tabele przeliczeniowe dla sumarycznych wyników punktowych;
 * __skale__: wykaz skal i skalowań użytych do uzyskania oszacowań umiejętności uczniów i/lub parametrów zadań; także informacje o normach ekwikwantylowych;
 * __uczniowie__: wykaz uczniów i tych ich cech, które nie zmianiają się w czasie (płeć, data urodzenia, id_cke);
 * __uczniowieTesty__: wykaz cech uczniów w momencie przystępowania do danego egzaminu lub testu (np. dysleksja czy bycie laureatem konkursu przedmiotowego);
@@ -54,10 +55,7 @@ Wyróżnione grupy to:
 * __wskazniki__: wykaz wskaźników EWD i PWE (wskaźniki dla szkół i, w wypadku PWE, jednostek samorządu terytorialnego);
 * __wartosciWskaznikow__: wartości wskaźników EWD i PWE.
 
-Dane każdej z grup pobrać można odpowiednią funkcją pakietu ZPD - podsumowanie tych funkcji oraz listy zmiennych w zwracanych przez nie zbiorach danych znajduje się:
-
-* na kartkach, które Państwo otrzymali;
-* [w internecie](http://zpd.ibe.edu.pl/doku.php?id=r_gr). 
+Dane każdej z grup pobrać można odpowiednią funkcją pakietu ZPD - podsumowanie tych funkcji oraz listy zmiennych w zwracanych przez nie zbiorach danych znajduje się na stronie http://zpd.ibe.edu.pl/doku.php?id=r_gr. 
 
 Dokładne omówienie poszczególnych zmiennych dostępne jest [tutaj](http://zpd.ibe.edu.pl/doku.php?id=r_zmienne).  
 (proszę zwrócić uwagę na możliwość filtrowania - pole wyszukiwania znajduje się w prawym górnym rogu tabeli)
@@ -92,4 +90,3 @@ Dokumentacja bazy dostępna jest na stronie http://zpd.ibe.edu.pl, szczegółowo
 * ogólny opis grup danych - [tutaj](http://zpd.ibe.edu.pl/doku.php?id=r_gr)
 * indeks zmiennych w grupach danych - [tutaj](http://zpd.ibe.edu.pl/doku.php?id=r_zmienne)
 * opis pakietu ZPD dla R (także linki do szczegółowych opisów grup danych) - [tutaj](http://zpd.ibe.edu.pl/doku.php?id=r_zpd)
-* ćwiczenia, które będziemy przeprowadzać - [moodle IBE](http://moodle.ibe.edu.pl/course/view.php?id=9)
