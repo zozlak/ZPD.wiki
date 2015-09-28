@@ -42,7 +42,7 @@ skalowGim = pobierz_skale(src) %>%
     rodzaj_egzaminu == 'egzamin gimnazjalny', 
     posiada_pv == TRUE
   ) %>%
-  select(id_skali, skalowanie, rodzaj_egzaminu, czesc_egzaminu, data_skalowania, nazwa_skali) %>%
+  select(id_skali, skalowanie, rodzaj_egzaminu, czesc_egzaminu, data_skalowania, opis_skali) %>%
   distinct() %>%
   arrange(id_skali, skalowanie, rodzaj_egzaminu) %>%
   as.data.frame()
@@ -51,25 +51,25 @@ skalowGim
 
 ```
 ##   id_skali skalowanie     rodzaj_egzaminu            czesc_egzaminu
-## 1      854      22001 egzamin gimnazjalny                 j. polski
-## 2      854      22001 egzamin gimnazjalny             humanistyczna
-## 3      854      22001 egzamin gimnazjalny            historia i WOS
-## 4      855      21001 egzamin gimnazjalny                matematyka
-## 5      855      21001 egzamin gimnazjalny matematyczno-przyrodnicza
-## 6      855      21001 egzamin gimnazjalny   przedmioty przyrodnicze
-##   data_skalowania       nazwa_skali
-## 1      2014-06-10 paou;gh;2002-2013
-## 2      2014-06-10 paou;gh;2002-2013
-## 3      2014-06-10 paou;gh;2002-2013
-## 4      2014-08-19 paou;gm;2002-2013
-## 5      2014-08-19 paou;gm;2002-2013
-## 6      2014-08-19 paou;gm;2002-2013
+## 1      854      22003 egzamin gimnazjalny            historia i WOS
+## 2      854      22003 egzamin gimnazjalny             humanistyczna
+## 3      854      22003 egzamin gimnazjalny                 j. polski
+## 4      855      21003 egzamin gimnazjalny matematyczno-przyrodnicza
+## 5      855      21003 egzamin gimnazjalny                matematyka
+## 6      855      21003 egzamin gimnazjalny   przedmioty przyrodnicze
+##   data_skalowania        opis_skali
+## 1      2015-05-03 paou;gh;2002-2013
+## 2      2015-05-03 paou;gh;2002-2013
+## 3      2015-05-03 paou;gh;2002-2013
+## 4      2015-05-06 paou;gm;2002-2013
+## 5      2015-05-06 paou;gm;2002-2013
+## 6      2015-05-06 paou;gm;2002-2013
 ```
 Jak widać w bazie istnieją dwa skalowania spełniające te kryteria:
-- skalowanie o *id_skali* 854 i numerze skalowania 22001 - opisujące część humanistyczną egzaminu;
-- skalowanie o *id_skali* 855 i numerze skalowania 21001 - opisujące część matematyczno-przyrodniczą egzaminu.
+- skalowanie o *id_skali* 854 i numerze skalowania 22003 - opisujące część humanistyczną egzaminu;
+- skalowanie o *id_skali* 855 i numerze skalowania 21003 - opisujące część matematyczno-przyrodniczą egzaminu.
 
-My w tej chwili ograniczmy się do części humanistycznej, a więc **skalowania 22001 na skali 854**.
+My w tej chwili ograniczmy się do części humanistycznej, a więc **skalowania 22003 na skali 854**.
 
 # Pobieranie PV
 
@@ -88,7 +88,7 @@ szkoly = pobierz_szkoly(src) %>%
   filter(rok == 2013, typ_szkoly == 'gimn.', powiat_szkoly == 'oławski')
 # następnie pobierzmy pv odfiltrowując je za pomocą wyszukanych szkół
 pv = pobierz_oszacowania_uczniow(src) %>%
-  filter(id_skali == 854, skalowanie == 22001, rok == 2013, estymacja == 'PV') %>%
+  filter(id_skali == 854, skalowanie == 22003, rok == 2013, estymacja == 'PV') %>%
   semi_join(szkoly) %>%
   collect()
 ```
@@ -149,21 +149,21 @@ colnames(pv)
 ##  [3] "id_obserwacji"         "id_testu"             
 ##  [5] "estymacja"             "nr_pv"                
 ##  [7] "wynik"                 "bs"                   
-##  [9] "id_szkoly"             "rok"                  
-## [11] "typ_szkoly"            "publiczna"            
-## [13] "dla_doroslych"         "specjalna"            
-## [15] "przyszpitalna"         "artystyczna"          
-## [17] "id_szkoly_oke"         "nazwa_szkoly"         
-## [19] "adres"                 "miejscowosc"          
-## [21] "pna"                   "poczta"               
-## [23] "wielkosc_miejscowosci" "matura_miedzynarodowa"
-## [25] "teryt_szkoly"          "wojewodztwo_szkoly"   
-## [27] "powiat_szkoly"         "gmina_szkoly"         
-## [29] "rodzaj_gminy"          "plec"                 
-## [31] "rocznik"               "id_cke"               
-## [33] "dysleksja"             "laureat"              
-## [35] "pop_podejscie"         "oke"                  
-## [37] "zrodlo"
+##  [9] "grupa"                 "id_szkoly"            
+## [11] "rok"                   "typ_szkoly"           
+## [13] "publiczna"             "dla_doroslych"        
+## [15] "specjalna"             "przyszpitalna"        
+## [17] "artystyczna"           "id_szkoly_oke"        
+## [19] "nazwa_szkoly"          "adres"                
+## [21] "miejscowosc"           "pna"                  
+## [23] "poczta"                "wielkosc_miejscowosci"
+## [25] "matura_miedzynarodowa" "teryt_szkoly"         
+## [27] "wojewodztwo_szkoly"    "powiat_szkoly"        
+## [29] "gmina_szkoly"          "rodzaj_gminy"         
+## [31] "plec"                  "rocznik"              
+## [33] "id_cke"                "dysleksja"            
+## [35] "laureat"               "pop_podejscie"        
+## [37] "oke"                   "zrodlo"
 ```
 
 # Obliczanie PWE z PV
@@ -192,7 +192,7 @@ warPop_pow
 ```
 
 ```
-## [1] 215.3
+## [1] 226.1709
 ```
 * przyjmujemy za populację odniesienia Polskę:  
 (w tym wypadku potrzebujemy PV dla uczniów z całej Polski, których pobranie z bazy trwałoby zbyt długo, dlatego wczytamy je z zawczasu przygotowanego pliku .RData)
@@ -203,10 +203,10 @@ warPop_pow
 warPop_pol = 249.29
 
 # chcąc samemu pobrać dane i obliczyć wariancję populacji, zastosowalibyśmy kod:
-# pv_854_22001_2013 = pobierz_oszacowania(src) %>%
-#   filter(id_skali == 854, skalowanie == 22001, rok == 2013, estymacja == 'PV') %>%
+# pv_854_22003_2013 = pobierz_oszacowania(src) %>%
+#   filter(id_skali == 854, skalowanie == 22003, rok == 2013, estymacja == 'PV') %>%
 #   collect()
-# warPop_pol = oblicz_wariancje_populacji(pv_854_22001_2013)
+# warPop_pol = oblicz_wariancje_populacji(pv_854_22003_2013)
 ```
 * nie przyjmujemy żadnej populacji odniesienia:
 
@@ -251,15 +251,16 @@ pwe_warPol %>% select(gmina_szkoly, plec, n, q1, srednia, q3, bs)
 
 ```
 ## Source: local data frame [6 x 7]
-## Groups: gmina_szkoly, plec
+## Groups: gmina_szkoly, plec [6]
 ## 
-##      gmina_szkoly plec   n    q1 srednia    q3    bs
-## 1        Domaniów    k  25 93.05   99.51 108.2 3.271
-## 2        Domaniów    m  44 81.91   91.91 102.4 2.492
-## 3 Jelcz-Laskowice    k 101 94.19  102.06 111.4 1.666
-## 4 Jelcz-Laskowice    m  87 89.50   98.93 107.7 1.749
-## 5           Oława    k 238 95.08  102.97 111.8 1.069
-## 6           Oława    m 239 89.62  100.30 112.4 1.095
+##      gmina_szkoly  plec     n       q1   srednia       q3       bs
+##             (chr) (chr) (dbl)    (dbl)     (dbl)    (dbl)    (dbl)
+## 1        Domaniów     k    25 92.18865  99.33556 108.0082 3.287003
+## 2        Domaniów     m    44 81.49880  91.27989 101.6512 2.471248
+## 3 Jelcz-Laskowice     k   101 94.19413 102.08938 111.7127 1.642243
+## 4 Jelcz-Laskowice     m    87 88.81642  98.56712 108.0954 1.764086
+## 5           Oława     k   238 94.62886 102.76524 111.8901 1.086610
+## 6           Oława     m   239 88.89140 100.08143 112.3276 1.069557
 ```
 
 ```r
@@ -268,15 +269,16 @@ pwe_warPow %>% select(gmina_szkoly, plec, n, q1, srednia, q3, bs)
 
 ```
 ## Source: local data frame [6 x 7]
-## Groups: gmina_szkoly, plec
+## Groups: gmina_szkoly, plec [6]
 ## 
-##      gmina_szkoly plec   n    q1 srednia    q3     bs
-## 1        Domaniów    k  25 93.05   99.51 108.2 3.0564
-## 2        Domaniów    m  44 81.91   91.91 102.4 2.3315
-## 3 Jelcz-Laskowice    k 101 94.19  102.06 111.4 1.5616
-## 4 Jelcz-Laskowice    m  87 89.50   98.93 107.7 1.6329
-## 5           Oława    k 238 95.08  102.97 111.8 0.9998
-## 6           Oława    m 239 89.62  100.30 112.4 1.0281
+##      gmina_szkoly  plec     n       q1   srednia       q3       bs
+##             (chr) (chr) (dbl)    (dbl)     (dbl)    (dbl)    (dbl)
+## 1        Domaniów     k    25 92.18865  99.33556 108.0082 3.143187
+## 2        Domaniów     m    44 81.49880  91.27989 101.6512 2.362548
+## 3 Jelcz-Laskowice     k   101 94.19413 102.08938 111.7127 1.571006
+## 4 Jelcz-Laskowice     m    87 88.81642  98.56712 108.0954 1.687087
+## 5           Oława     k   238 94.62886 102.76524 111.8901 1.040952
+## 6           Oława     m   239 88.89140 100.08143 112.3276 1.023337
 ```
 
 ```r
@@ -285,15 +287,16 @@ pwe_warBrak %>% select(gmina_szkoly, plec, n, q1, srednia, q3, bs)
 
 ```
 ## Source: local data frame [6 x 7]
-## Groups: gmina_szkoly, plec
+## Groups: gmina_szkoly, plec [6]
 ## 
-##      gmina_szkoly plec   n    q1 srednia    q3     bs
-## 1        Domaniów    k  25 93.05   99.51 108.2 2.4654
-## 2        Domaniów    m  44 81.91   91.91 102.4 2.5184
-## 3 Jelcz-Laskowice    k 101 94.19  102.06 111.4 1.4500
-## 4 Jelcz-Laskowice    m  87 89.50   98.93 107.7 1.7195
-## 5           Oława    k 238 95.08  102.97 111.8 0.8934
-## 6           Oława    m 239 89.62  100.30 112.4 1.0997
+##      gmina_szkoly  plec     n       q1   srednia       q3        bs
+##             (chr) (chr) (dbl)    (dbl)     (dbl)    (dbl)     (dbl)
+## 1        Domaniów     k    25 92.18865  99.33556 108.0082 2.6226725
+## 2        Domaniów     m    44 81.49880  91.27989 101.6512 2.5084130
+## 3 Jelcz-Laskowice     k   101 94.19413 102.08938 111.7127 1.4392714
+## 4 Jelcz-Laskowice     m    87 88.81642  98.56712 108.0954 1.7749890
+## 5           Oława     k   238 94.62886 102.76524 111.8901 0.9327097
+## 6           Oława     m   239 88.89140 100.08143 112.3276 1.1032293
 ```
 
 Jak widać wybór populacji nie ma znaczenia dla oszacowań punktowych, wpływa jednak na błąd standardowy oszacowania średniej.
@@ -311,9 +314,11 @@ agreguj_pwe(pv, 'powiat_szkoly', warPop_pol) %>%
 
 ```
 ## Source: local data frame [1 x 13]
-## Groups: powiat_szkoly
+## Groups: powiat_szkoly [1]
 ## 
-##   powiat_szkoly nr_pv   min    q1 mediana    q3 max srednia   n   var
-## 1       oławski     8 49.73 91.57   101.5 111.1 139   100.7 734 215.3
-## Variables not shown: bs (dbl), dg_prz_uf (dbl), gg_prz_uf (dbl)
+##   powiat_szkoly nr_pv      min       q1  mediana       q3      max
+##           (chr) (dbl)    (dbl)    (dbl)    (dbl)    (dbl)    (dbl)
+## 1       oławski     8 50.04411 90.95209 101.3147 111.2323 140.5805
+## Variables not shown: srednia (dbl), n (dbl), var (dbl), bs (dbl),
+##   dg_prz_uf (dbl), gg_prz_uf (dbl)
 ```

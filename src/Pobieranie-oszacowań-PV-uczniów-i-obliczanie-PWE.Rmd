@@ -40,17 +40,17 @@ skalowGim = pobierz_skale(src) %>%
     rodzaj_egzaminu == 'egzamin gimnazjalny', 
     posiada_pv == TRUE
   ) %>%
-  select(id_skali, skalowanie, rodzaj_egzaminu, czesc_egzaminu, data_skalowania, nazwa_skali) %>%
+  select(id_skali, skalowanie, rodzaj_egzaminu, czesc_egzaminu, data_skalowania, opis_skali) %>%
   distinct() %>%
   arrange(id_skali, skalowanie, rodzaj_egzaminu) %>%
   as.data.frame()
 skalowGim
 ```
 Jak widać w bazie istnieją dwa skalowania spełniające te kryteria:
-- skalowanie o *id_skali* 854 i numerze skalowania 22001 - opisujące część humanistyczną egzaminu;
-- skalowanie o *id_skali* 855 i numerze skalowania 21001 - opisujące część matematyczno-przyrodniczą egzaminu.
+- skalowanie o *id_skali* 854 i numerze skalowania 22003 - opisujące część humanistyczną egzaminu;
+- skalowanie o *id_skali* 855 i numerze skalowania 21003 - opisujące część matematyczno-przyrodniczą egzaminu.
 
-My w tej chwili ograniczmy się do części humanistycznej, a więc **skalowania 22001 na skali 854**.
+My w tej chwili ograniczmy się do części humanistycznej, a więc **skalowania 22003 na skali 854**.
 
 # Pobieranie PV
 
@@ -68,7 +68,7 @@ szkoly = pobierz_szkoly(src) %>%
   filter(rok == 2013, typ_szkoly == 'gimn.', powiat_szkoly == 'oławski')
 # następnie pobierzmy pv odfiltrowując je za pomocą wyszukanych szkół
 pv = pobierz_oszacowania_uczniow(src) %>%
-  filter(id_skali == 854, skalowanie == 22001, rok == 2013, estymacja == 'PV') %>%
+  filter(id_skali == 854, skalowanie == 22003, rok == 2013, estymacja == 'PV') %>%
   semi_join(szkoly) %>%
   collect()
 ```
@@ -136,10 +136,10 @@ warPop_pow
 warPop_pol = 249.29
 
 # chcąc samemu pobrać dane i obliczyć wariancję populacji, zastosowalibyśmy kod:
-# pv_854_22001_2013 = pobierz_oszacowania(src) %>%
-#   filter(id_skali == 854, skalowanie == 22001, rok == 2013, estymacja == 'PV') %>%
+# pv_854_22003_2013 = pobierz_oszacowania(src) %>%
+#   filter(id_skali == 854, skalowanie == 22003, rok == 2013, estymacja == 'PV') %>%
 #   collect()
-# warPop_pol = oblicz_wariancje_populacji(pv_854_22001_2013)
+# warPop_pol = oblicz_wariancje_populacji(pv_854_22003_2013)
 ```
 * nie przyjmujemy żadnej populacji odniesienia:
 ```{r}
