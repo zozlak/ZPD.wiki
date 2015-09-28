@@ -136,11 +136,12 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
 5. Nasze analizy zakłócane są jeszcze przez laureatów - jako że wszystkim laureatom przypisywana jest wersja A arkusza sztucznie zawyżają oni częstośc występowania poprawnej odpowiedzi w wersji A arkusza. Usuńmy ich zatem z naszej analizy:
 
     ```{r}
-    gmp11_surowe_dys %>%
+    czestosci = gmp11_surowe_dys %>%
       filter(laureat == FALSE) %>%
       select(id_testu, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
+    round(czestosci * 100 / rowSums(czestosci), 1)
     ```
 
 # Normalizacja ekwikwantylowa
@@ -333,8 +334,13 @@ Jak widać nie przyłączyło się nieco ponad 32 tys. uczniów (np. o opóźnio
 Na koniec naryzujmy wykres rozrzutu dla wyników obydwu egzaminów.
 
 ```{r, warning = FALSE}
-#geom_point() utworzy wykres rozrzutu
-polaczone %>% 
-  ggplot(aes(x = wynik, y = wynik_spr, fill = ..density..)) + 
-  stat_density2d(contour = FALSE)
+polaczone %>%
+  # obliczamy liczbę uczniów o danej kombinacji wyników na spr. i egz. gimn.
+  group_by(wynik, wynik_spr) %>%
+  summarize(n = n()) %>%
+  # rysujemy wykres rozrzutu
+  ggplot(aes(x = wynik, y = wynik_spr, size = n, color = n)) + 
+  geom_point() +
+  # aby punkty miały porządany zakres wielkości
+  scale_size_continuous(range = c(2, 8))
 ```

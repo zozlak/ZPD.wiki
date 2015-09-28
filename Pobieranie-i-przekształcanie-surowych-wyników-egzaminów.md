@@ -91,13 +91,6 @@ Obliczmy sumę punktów dla każdego ucznia i wyświetlmy histogram wyników.
     ```r
     gmp11_surowe_sumy = gmp11_surowe %>%
       zsumuj_punkty()
-    ```
-    
-    ```
-    ## Auto-disconnecting postgres connection (13529, 1)
-    ```
-    
-    ```r
     head(gmp11_surowe_sumy)
     ```
     
@@ -267,18 +260,19 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
 
     
     ```r
-    gmp11_surowe_dys %>%
+    czestosci = gmp11_surowe_dys %>%
       filter(laureat == FALSE) %>%
       select(id_testu, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
+    round(czestosci * 100 / rowSums(czestosci), 1)
     ```
     
     ```
     ##         k_4129
-    ## id_testu    -1    -2     A     B     C     D
-    ##     1481   270     4 18760 67519 79059  9872
-    ##     1482   316     3 13938 90470 75494 20112
+    ## id_testu   -1   -2    A    B    C    D
+    ##     1481  0.2  0.0 10.7 38.5 45.1  5.6
+    ##     1482  0.2  0.0  7.0 45.2 37.7 10.0
     ```
 
 # Normalizacja ekwikwantylowa
@@ -646,10 +640,15 @@ Na koniec naryzujmy wykres rozrzutu dla wyników obydwu egzaminów.
 
 
 ```r
-#geom_point() utworzy wykres rozrzutu
-polaczone %>% 
-  ggplot(aes(x = wynik, y = wynik_spr, fill = ..density..)) + 
-  stat_density2d(contour = FALSE)
+polaczone %>%
+  # obliczamy liczbę uczniów o danej kombinacji wyników na spr. i egz. gimn.
+  group_by(wynik, wynik_spr) %>%
+  summarize(n = n()) %>%
+  # rysujemy wykres rozrzutu
+  ggplot(aes(x = wynik, y = wynik_spr, size = n, color = n)) + 
+  geom_point() +
+  # aby punkty miały porządany zakres wielkości
+  scale_size_continuous(range = c(2, 8))
 ```
 
 ![plot of chunk unnamed-chunk-22](figure/unnamed-chunk-22-1.png) 
