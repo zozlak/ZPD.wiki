@@ -23,7 +23,7 @@ Jej składnia jest następująca:
 argumenty:
 
 * _src_ - uchwyt źródła danych dplyr-a (zwrócony przez funkcję `polacz()`)
-* _rodzajEgzaminu_ - rodzaj egzaminu, ktorego wyniki maja zostac pobrane  
+* _rodzajEgzaminu_ - rodzaj egzaminu, ktorego wyniki maja zostac pobrane
 * _czescEgzaminu_ - czesc egzaminu, ktorego wyniki maja zostac pobrane  
 * _rokEgzaminu_ - rok egzaminu, ktorego wyniki maja zostac pobrane  
 * _czyEwd_ - wybor, czy maja byc pobrane wyniki gromadzone przez EWD, czy PAOU  
@@ -88,13 +88,13 @@ Obliczmy sumę punktów dla każdego ucznia i wyświetlmy histogram wyników.
 
 Dla tego samego egzaminu pobierzmy dane w dystraktorach wraz z dołączonymi informacjami kontekstowymi z grupy danych ![uczniowieTesty](http://zpd.ibe.edu.pl/doku.php?id=r_gr_uczniowieTesty):
 
-    ```{r daneDystr, cache = TRUE}
-    # UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
-    gmp11_surowe_dys = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyka", 2013, TRUE, FALSE) %>%
-      inner_join(pobierz_dane_uczniowie_testy(src)) %>% 
-      collect()
-    head(gmp11_surowe_dys)
-    ```
+```{r daneDystr, cache = TRUE}
+# UWAGA! Wykonywanie tego polecenia może zająć kilkanaście minut!
+gmp11_surowe_dys = pobierz_wyniki_egzaminu(src, "egzamin gimnazjalny", "matematyczno-przyrodnicza", 2011, TRUE, FALSE) %>%
+  inner_join(pobierz_dane_uczniowie_testy(src)) %>% 
+  collect()
+head(gmp11_surowe_dys)
+```
 
 ## Ćwiczenie 4
 
@@ -106,7 +106,7 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     ```{r}
     gmp11_surowe_dys %>% 
       select(k_4129) %>% 
-      table()
+      table() * 100 / nrow(gmp11_surowe_dys)
     ```
 
 3. Porównując wyniki z treścią arkusza wygodniej byłoby operować na rzeczywistych kodach odpowiedzi. W celu "odkodowania" dystraktorów możemy użyć funkcji `odkoduj_dystraktory()`:
@@ -115,7 +115,7 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     gmp11_surowe_dys %>% 
       select(k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
-      table()
+      table() * 100 / nrow(gmp11_surowe_dys)
     ```
 
 4. Wykonajmy te same analizy w podziale na wersję arkusza. W tym celu dołączymy informację o arkuszu z grupy danych ![testy](http://zpd.ibe.edu.pl/doku.php?id=r_gr_testy)
@@ -126,10 +126,11 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     gmp11_surowe_dys = gmp11_surowe_dys %>%
       inner_join(testy)
     
-    gmp11_surowe_dys %>%
+    czestosci = gmp11_surowe_dys %>%
       select(id_testu, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
+    round(czestosci * 100 / rowSums(czestosci), 1)
     ```
 
 5. Nasze analizy zakłócane są jeszcze przez laureatów - jako że wszystkim laureatom przypisywana jest wersja A arkusza sztucznie zawyżają oni częstośc występowania poprawnej odpowiedzi w wersji A arkusza. Usuńmy ich zatem z naszej analizy:
