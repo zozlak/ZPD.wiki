@@ -142,7 +142,9 @@ wskaznik_spr = pobierz_wskazniki(src) %>%
     rodzaj_wsk == "pwe",
     rodzaj_egzaminu == "sprawdzian"
   ) 
-wskaznik_spr %>% select(wskaznik) %>% distinct() # podglądamy nazwę wskaźnika
+wskaznik_spr %>% 
+  select(wskaznik) %>% 
+  distinct() # podglądamy nazwę wskaźnika
 
 pwe_spr = pobierz_wartosci_wskaznikow(src) %>%
   semi_join(wskaznik_spr)
@@ -179,7 +181,9 @@ wskaznik_gh = pobierz_wskazniki(src) %>%
     rodzaj_egzaminu == "egzamin gimnazjalny",
     czesc_egzaminu == "humanistyczna"
   )
-wskaznik_gh %>% select(wskaznik) %>% distinct() # podglądamy nazwę wskaźnika
+wskaznik_gh %>% 
+  select(wskaznik) %>% 
+  distinct() # podglądamy nazwę wskaźnika
 
 # pobieramy wartości wskaźnika odfiltrowując tylko powiaty w woj. pomorskim
 # (wskaźnik odfiltrowujemy złączając z pobraną przed chwilą nazwą wskaźnika)

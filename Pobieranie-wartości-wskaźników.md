@@ -98,7 +98,6 @@ unique(wskazniki_all$rodzaj_egzaminu)
 
 ```
 ## [1] "sprawdzian"          "matura"              "egzamin gimnazjalny"
-## [4] NA
 ```
 
 ```r
@@ -150,7 +149,7 @@ unique(wskazniki_all$wskaznik)
 ##  [5] "mlmp_tl_wgr"    "mlm_tl_wgr"     "mlp_tl_wgr"     "mth_tl_wgr"    
 ##  [9] "mtmp_tl_wgr"    "mtm_tl_wgr"     "mtp_tl_wgr"     "gh_2015"       
 ## [13] "gh_h_2015"      "gh_p_2015"      "gm_2015"        "gm_m_2015"     
-## [17] "gm_p_2015"      "paou_gmp_war"   "paou_gh_war"
+## [17] "gm_p_2015"      "paou_gh_war"    "paou_gmp_war"
 ```
 
 Korzystając z opisanych powyżej zmiennych możemy odpowiednio filtrować ramkę danych w poszukiwaniu interesującego nas wskaźnika.  
@@ -293,7 +292,9 @@ wskaznik_spr = pobierz_wskazniki(src) %>%
     rodzaj_wsk == "pwe",
     rodzaj_egzaminu == "sprawdzian"
   ) 
-wskaznik_spr %>% select(wskaznik) %>% distinct() # podglądamy nazwę wskaźnika
+wskaznik_spr %>% 
+  select(wskaznik) %>% 
+  distinct() # podglądamy nazwę wskaźnika
 ```
 
 ```
@@ -358,10 +359,6 @@ ggplot(pwe_spr_woj, aes(x = rok, y = srednia, color = wojewodztwo_jst, fill = wo
   geom_hline(aes(yintercept = 100), linetype = "dashed")
 ```
 
-```
-## Auto-disconnecting postgres connection (13529, 3)
-```
-
 ![plot of chunk unnamed-chunk-10](figure/unnamed-chunk-10-1.png) 
 
 Podobnie możemy pobrać np. wskaźniki PWE dla części humanistycznej egzaminu gimnazjalnego dla powiatów z województwa pomorskiego:
@@ -375,12 +372,19 @@ wskaznik_gh = pobierz_wskazniki(src) %>%
     rodzaj_egzaminu == "egzamin gimnazjalny",
     czesc_egzaminu == "humanistyczna"
   )
-wskaznik_gh %>% select(wskaznik) %>% distinct() # podglądamy nazwę wskaźnika
+wskaznik_gh %>% 
+  select(wskaznik) %>% 
+  distinct() # podglądamy nazwę wskaźnika
 ```
 
 ```
 ## Source: postgres 9.4.4 [ewd_baza@ewd.ibe.edu.pl:5432/ewd]
 ## From: <derived table> [?? x 1]
+## 
+##       wskaznik
+##          (chr)
+## 1  paou_gh_war
+## ..         ...
 ```
 
 ```r
@@ -397,7 +401,27 @@ pwe_gh_pomorskie
 ```
 
 ```
-## Source: local data frame [0 x 0]
+## Source: local data frame [240 x 31]
+## 
+##      id_ww rodzaj_wsk    wskaznik okres_wsk rok_do id_szkoly   rok
+##      (int)      (chr)       (chr)     (chr)  (int)     (int) (int)
+## 1  2792387        pwe paou_gh_war      2008   2008        NA  2008
+## 2  2792388        pwe paou_gh_war      2008   2008        NA  2008
+## 3  2792389        pwe paou_gh_war      2008   2008        NA  2008
+## 4  2792390        pwe paou_gh_war      2008   2008        NA  2008
+## 5  2792391        pwe paou_gh_war      2008   2008        NA  2008
+## 6  2792392        pwe paou_gh_war      2008   2008        NA  2008
+## 7  2792393        pwe paou_gh_war      2008   2008        NA  2008
+## 8  2792394        pwe paou_gh_war      2008   2008        NA  2008
+## 9  2792395        pwe paou_gh_war      2008   2008        NA  2008
+## 10 2792396        pwe paou_gh_war      2008   2008        NA  2008
+## ..     ...        ...         ...       ...    ...       ...   ...
+## Variables not shown: poziom_agregacji (chr), teryt_jst (int), gmina_jst
+##   (chr), powiat_jst (chr), wojewodztwo_jst (chr), pomin (lgl), kategoria
+##   (int), wyswietlaj (lgl), komunikat (chr), srednia (dbl), bs (dbl), q1
+##   (dbl), mediana (dbl), q3 (dbl), min (dbl), max (dbl), ewd (dbl), bs_ewd
+##   (dbl), trend_ewd (dbl), bs_trend_ewd (dbl), korelacja (dbl), lu (int),
+##   lu_ewd (int), lu_wszyscy (int)
 ```
 
 Teraz możemy jeszcze np. odfiltrować jedynie wyniki dla 2007 roku i posortować je od najwyższych do najniższych w województwie (na podstawie wartości średniej).
@@ -411,7 +435,30 @@ pwe_gh_pomorskie %>%
 ```
 
 ```
-## Error in eval(expr, envir, enclos): nie znaleziono obiektu 'rok'
+## Source: local data frame [20 x 5]
+## 
+##      rok   powiat_jst  srednia       bs    lu
+##    (int)        (chr)    (dbl)    (dbl) (int)
+## 1   2007       Gdynia 101.3760 0.474054  2657
+## 2   2007       Gdańsk  98.8730 0.407933  4829
+## 3   2007        Sopot  96.9347 0.919182   335
+## 4   2007       Słupsk  96.8313 0.555633  1235
+## 5   2007     lęborski  94.4275 0.595255   990
+## 6   2007   kwidzyński  94.3414 0.578143  1126
+## 7   2007     tczewski  93.8304 0.514551  1583
+## 8   2007      gdański  93.7128 0.534863  1285
+## 9   2007  wejherowski  93.4819 0.452735  2929
+## 10  2007   kościerski  93.2166 0.567042  1073
+## 11  2007    chojnicki  92.4435 0.552553  1476
+## 12  2007 starogardzki  92.1468 0.493333  1939
+## 13  2007     kartuski  92.1382 0.496529  1831
+## 14  2007  człuchowski  92.1212 0.662192   885
+## 15  2007     bytowski  91.9948 0.561604  1274
+## 16  2007    malborski  91.9855 0.620701   981
+## 17  2007        pucki  91.1161 0.607242  1037
+## 18  2007     sztumski  91.0118 0.718265   583
+## 19  2007  nowodworski  90.5365 0.740074   529
+## 20  2007      słupski  88.8238 0.597462  1368
 ```
 
 ### Pobieranie wartości wskaźników dla szkół
@@ -456,7 +503,21 @@ pwe_gim_opolskie %>%
 ```
 
 ```
-## Error in eval(expr, envir, enclos): nie znaleziono obiektu 'id_szkoly'
+## Source: local data frame [139 x 6]
+## 
+##    id_szkoly typ_szkoly wojewodztwo_szkoly   rok  srednia      bs
+##        (int)      (chr)              (chr) (int)    (dbl)   (dbl)
+## 1      17785      gimn.           opolskie  2010  97.8853 2.05156
+## 2      17786      gimn.           opolskie  2010  98.5114 2.37913
+## 3      17787      gimn.           opolskie  2010 101.4930 1.17616
+## 4      17788      gimn.           opolskie  2010 101.8660 1.19396
+## 5      17789      gimn.           opolskie  2010 101.8110 1.16306
+## 6      17791      gimn.           opolskie  2010  71.6755 2.47971
+## 7      17792      gimn.           opolskie  2010  98.7149 1.45185
+## 8      17793      gimn.           opolskie  2010  94.3827 1.64578
+## 9      17794      gimn.           opolskie  2010  93.0567 3.24011
+## 10     17797      gimn.           opolskie  2010 102.3050 2.54617
+## ..       ...        ...                ...   ...      ...     ...
 ```
 
 Pytania dla dociekliwych:
@@ -473,9 +534,7 @@ ggplot(pwe_gim_opolskie, aes(x=srednia, fill=publiczna)) +
   geom_density(alpha=.3)
 ```
 
-```
-## Error in eval(expr, envir, enclos): nie znaleziono obiektu 'srednia'
-```
+![plot of chunk unnamed-chunk-14](figure/unnamed-chunk-14-1.png) 
 
 -----
 
