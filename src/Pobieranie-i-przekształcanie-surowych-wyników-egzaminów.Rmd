@@ -1,6 +1,5 @@
 ---
-output: 
-  html_document
+output: pdf_document
 ---
 # Wymagania
 Załadujmy potrzebne pakiety i nawiążmy połączenie z bazą:
@@ -127,7 +126,7 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
       inner_join(testy)
     
     czestosci = gmp11_surowe_dys %>%
-      select(id_testu, k_4129) %>% 
+      select(arkusz, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
     round(czestosci * 100 / rowSums(czestosci), 1)
@@ -138,7 +137,7 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     ```{r}
     czestosci = gmp11_surowe_dys %>%
       filter(laureat == FALSE) %>%
-      select(id_testu, k_4129) %>% 
+      select(arkusz, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
     round(czestosci * 100 / rowSums(czestosci), 1)
@@ -180,7 +179,7 @@ Drugim sposobem normalizacji danych jest wykorzystanie norm zapisanych w bazie. 
 
 Dwie kategorie norm dostępnych w bazie to:
 
-* normy używane w Kalkulatorze EWD, przekształcające wynik surowy na wynik na skali o średniej 100 i odchyleniu standardowym 15
+* normy używane w Kalkulatorze EWD, przekształcające wynik surowy na wynik znormalizowany
 * normy przygotowane na podstawie badań zrównujących, przekształcające wynik surowy na wynik surowy danego egzaminu w roku 2012
 
 ## Ćwiczenie 6
@@ -200,6 +199,7 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
     ```{r}
     normy %>% 
       select(id_skali, skalowanie, grupa, opis_skali, opis_skalowania) %>%
+      arrange(id_skali) %>%
       distinct()
     ```
 
@@ -214,25 +214,35 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
     * _idSkali_ - identyfikator skali, z której normę chcemy zastosować
     * _skalowanie_ - identyfikator skalowania, z którego normę chcemy zastosować
 
-    + Na początek zastosujmy normę z kalkulatora EWD - id_skali 1012, skalowanie 2, grupa ''
+    + Na początek zastosujmy normę z gimnazjalnego kalkulatora EWD (ekwikwantylową) - id_skali 1012, skalowanie 1, grupa ''
         ```{r}
-        gmp11_norm_kalk = gmp11_surowe_sumy %>% 
+        gmp11_norm_kalk1 = gmp11_surowe_sumy %>% 
+          normalizuj(src, 'wynik', 1012, 1, '')
+        ```
+
+    + Następnie zastosujmy normę z maturalnego kalkulatora EWD (pochodzącą ze skalowania IRT modelem Rascha) - id_skali 1012, skalowanie 2, grupa ''
+        ```{r}
+        gmp11_norm_kalk2 = gmp11_surowe_sumy %>% 
           normalizuj(src, 'wynik', 1012, 2, '')
         ```
         
-    + Następnie zastosujmy normę zrównującą - id_skali 827, skalowanie 2, grupa ''
+    + Na koniec zastosujmy normę zrównującą - id_skali 827, skalowanie 2, grupa ''
         ```{r}
         gmp11_norm_zrwm = gmp11_surowe_sumy %>% 
           normalizuj(src, 'wynik', 827, 2, '')
         ```
-3. Porównajmy wszystkie trzy rozkłady (surowy, znormalizowany normą z kalkulatora EWD oraz normą zrównującą):
+3. Porównajmy wszystkie cztery rozkłady (surowy, znormalizowany normą ekwikwantylową z kalkulatora EWD, normą "raschową" z kalkulatora EWD oraz normą zrównującą):
     ```{r}
     # wyniki surowe
     gmp11_surowe_sumy %>% 
       ggplot(aes(wynik)) + 
       geom_histogram(binwidth = 1)
-    # norma z kalkulatora EWD
-    gmp11_norm_kalk %>% 
+    # norma ekwikwantylowa z kalkulatora EWD
+    gmp11_norm_kalk1 %>% 
+      ggplot(aes(wynik_norm)) + 
+      geom_histogram(binwidth = 0.1)
+    # norma "raschowa" z maturalnego kalkulatora EWD
+    gmp11_norm_kalk2 %>% 
       ggplot(aes(wynik_norm)) + 
       geom_histogram(binwidth = 0.1)
     # norma zrównująca

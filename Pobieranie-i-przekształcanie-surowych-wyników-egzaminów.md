@@ -1,6 +1,5 @@
 ---
-output: 
-  html_document
+output: pdf_document
 ---
 # Wymagania
 Załadujmy potrzebne pakiety i nawiążmy połączenie z bazą:
@@ -91,6 +90,13 @@ Obliczmy sumę punktów dla każdego ucznia i wyświetlmy histogram wyników.
     ```r
     gmp11_surowe_sumy = gmp11_surowe %>%
       zsumuj_punkty()
+    ```
+    
+    ```
+    ## Auto-disconnecting postgres connection (7128, 0)
+    ```
+    
+    ```r
     head(gmp11_surowe_sumy)
     ```
     
@@ -243,17 +249,17 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     
     ```r
     czestosci = gmp11_surowe_dys %>%
-      select(id_testu, k_4129) %>% 
+      select(arkusz, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
     round(czestosci * 100 / rowSums(czestosci), 1)
     ```
     
     ```
-    ##         k_4129
-    ## id_testu   -1   -2    A    B    C    D
-    ##     1481  0.2  0.0 10.6 38.0 45.7  5.6
-    ##     1482  0.2  0.0  7.0 45.3 37.6 10.0
+    ##             k_4129
+    ## arkusz         -1   -2    A    B    C    D
+    ##   GM-MA1-132  0.2  0.0 10.6 38.0 45.7  5.6
+    ##   GM-MB1-132  0.2  0.0  7.0 45.3 37.6 10.0
     ```
 
 5. Nasze analizy zakłócane są jeszcze przez laureatów - jako że wszystkim laureatom przypisywana jest wersja A arkusza sztucznie zawyżają oni częstośc występowania poprawnej odpowiedzi w wersji A arkusza. Usuńmy ich zatem z naszej analizy:
@@ -262,17 +268,17 @@ Obliczmy częstość występowania poszczególnych dystraktorów w pierwszym zad
     ```r
     czestosci = gmp11_surowe_dys %>%
       filter(laureat == FALSE) %>%
-      select(id_testu, k_4129) %>% 
+      select(arkusz, k_4129) %>% 
       odkoduj_dystraktory(src) %>% 
       table()
     round(czestosci * 100 / rowSums(czestosci), 1)
     ```
     
     ```
-    ##         k_4129
-    ## id_testu   -1   -2    A    B    C    D
-    ##     1481  0.2  0.0 10.7 38.5 45.1  5.6
-    ##     1482  0.2  0.0  7.0 45.2 37.7 10.0
+    ##             k_4129
+    ## arkusz         -1   -2    A    B    C    D
+    ##   GM-MA1-132  0.2  0.0 10.7 38.5 45.1  5.6
+    ##   GM-MB1-132  0.2  0.0  7.0 45.2 37.7 10.0
     ```
 
 # Normalizacja ekwikwantylowa
@@ -328,7 +334,7 @@ Drugim sposobem normalizacji danych jest wykorzystanie norm zapisanych w bazie. 
 
 Dwie kategorie norm dostępnych w bazie to:
 
-* normy używane w Kalkulatorze EWD, przekształcające wynik surowy na wynik na skali o średniej 100 i odchyleniu standardowym 15
+* normy używane w Kalkulatorze EWD, przekształcające wynik surowy na wynik znormalizowany
 * normy przygotowane na podstawie badań zrównujących, przekształcające wynik surowy na wynik surowy danego egzaminu w roku 2012
 
 ## Ćwiczenie 6
@@ -370,6 +376,7 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
     ```r
     normy %>% 
       select(id_skali, skalowanie, grupa, opis_skali, opis_skalowania) %>%
+      arrange(id_skali) %>%
       distinct()
     ```
     
@@ -378,9 +385,9 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
     ## 
     ##   id_skali skalowanie grupa   opis_skali
     ##      (int)      (int) (chr)        (chr)
-    ## 1     1012          1       ewd;gmR;2011
-    ## 2      827          2       paou;gm;2011
-    ## 3     1012          2       ewd;gmR;2011
+    ## 1      827          2       paou;gm;2011
+    ## 2     1012          2       ewd;gmR;2011
+    ## 3     1012          1       ewd;gmR;2011
     ## Variables not shown: opis_skalowania (chr)
     ```
 
@@ -395,20 +402,27 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
     * _idSkali_ - identyfikator skali, z której normę chcemy zastosować
     * _skalowanie_ - identyfikator skalowania, z którego normę chcemy zastosować
 
-    + Na początek zastosujmy normę z kalkulatora EWD - id_skali 1012, skalowanie 2, grupa ''
+    + Na początek zastosujmy normę z gimnazjalnego kalkulatora EWD (ekwikwantylową) - id_skali 1012, skalowanie 1, grupa ''
         
         ```r
-        gmp11_norm_kalk = gmp11_surowe_sumy %>% 
+        gmp11_norm_kalk1 = gmp11_surowe_sumy %>% 
+          normalizuj(src, 'wynik', 1012, 1, '')
+        ```
+
+    + Następnie zastosujmy normę z maturalnego kalkulatora EWD (pochodzącą ze skalowania IRT modelem Rascha) - id_skali 1012, skalowanie 2, grupa ''
+        
+        ```r
+        gmp11_norm_kalk2 = gmp11_surowe_sumy %>% 
           normalizuj(src, 'wynik', 1012, 2, '')
         ```
         
-    + Następnie zastosujmy normę zrównującą - id_skali 827, skalowanie 2, grupa ''
+    + Na koniec zastosujmy normę zrównującą - id_skali 827, skalowanie 2, grupa ''
         
         ```r
         gmp11_norm_zrwm = gmp11_surowe_sumy %>% 
           normalizuj(src, 'wynik', 827, 2, '')
         ```
-3. Porównajmy wszystkie trzy rozkłady (surowy, znormalizowany normą z kalkulatora EWD oraz normą zrównującą):
+3. Porównajmy wszystkie cztery rozkłady (surowy, znormalizowany normą ekwikwantylową z kalkulatora EWD, normą "raschową" z kalkulatora EWD oraz normą zrównującą):
     
     ```r
     # wyniki surowe
@@ -417,16 +431,29 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
       geom_histogram(binwidth = 1)
     ```
     
-    ![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-16-1.png) 
+    ![plot of chunk unnamed-chunk-17](figure/unnamed-chunk-17-1.png) 
     
     ```r
-    # norma z kalkulatora EWD
-    gmp11_norm_kalk %>% 
+    # norma ekwikwantylowa z kalkulatora EWD
+    gmp11_norm_kalk1 %>% 
       ggplot(aes(wynik_norm)) + 
       geom_histogram(binwidth = 0.1)
     ```
     
-    ![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-16-2.png) 
+    ```
+    ## Warning: position_stack requires constant width: output may be incorrect
+    ```
+    
+    ![plot of chunk unnamed-chunk-17](figure/unnamed-chunk-17-2.png) 
+    
+    ```r
+    # norma "raschowa" z maturalnego kalkulatora EWD
+    gmp11_norm_kalk2 %>% 
+      ggplot(aes(wynik_norm)) + 
+      geom_histogram(binwidth = 0.1)
+    ```
+    
+    ![plot of chunk unnamed-chunk-17](figure/unnamed-chunk-17-3.png) 
     
     ```r
     # norma zrównująca
@@ -435,7 +462,7 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
       geom_histogram(binwidth = 1)
     ```
     
-    ![plot of chunk unnamed-chunk-16](figure/unnamed-chunk-16-3.png) 
+    ![plot of chunk unnamed-chunk-17](figure/unnamed-chunk-17-4.png) 
 
     Dziwny pik w danych znormalizowanych normą zrównującą wynika z faktu, że dwie częste sumy punktów z roku 2011 (17 i 18 punktów) odpowiadają wg tej normy takiemu samemu wynikowi (20 punktów) w roku 2012. Z kolei ze względu na większą liczbę punktów możliwą do uzyskania w roku 2012 w sposób naturalny w rozkładzie przeskalowanym występują luki.
     
@@ -651,4 +678,4 @@ polaczone %>%
   scale_size_continuous(range = c(2, 8))
 ```
 
-![plot of chunk unnamed-chunk-22](figure/unnamed-chunk-22-1.png) 
+![plot of chunk unnamed-chunk-23](figure/unnamed-chunk-23-1.png) 
