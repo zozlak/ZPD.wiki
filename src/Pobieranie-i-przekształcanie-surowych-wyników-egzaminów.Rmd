@@ -240,7 +240,7 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
     # norma ekwikwantylowa z kalkulatora EWD
     gmp11_norm_kalk1 %>% 
       ggplot(aes(wynik_norm)) + 
-      geom_histogram(binwidth = 0.1)
+      geom_histogram(binwidth = 1)
     # norma "raschowa" z maturalnego kalkulatora EWD
     gmp11_norm_kalk2 %>% 
       ggplot(aes(wynik_norm)) + 

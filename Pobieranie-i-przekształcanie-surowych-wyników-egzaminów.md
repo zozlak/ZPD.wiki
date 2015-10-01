@@ -90,13 +90,6 @@ Obliczmy sumę punktów dla każdego ucznia i wyświetlmy histogram wyników.
     ```r
     gmp11_surowe_sumy = gmp11_surowe %>%
       zsumuj_punkty()
-    ```
-    
-    ```
-    ## Auto-disconnecting postgres connection (7128, 0)
-    ```
-    
-    ```r
     head(gmp11_surowe_sumy)
     ```
     
@@ -437,11 +430,7 @@ Spróbujmy zastosować do wyników egzaminu najpierw normę z kalkulatora EWD, a
     # norma ekwikwantylowa z kalkulatora EWD
     gmp11_norm_kalk1 %>% 
       ggplot(aes(wynik_norm)) + 
-      geom_histogram(binwidth = 0.1)
-    ```
-    
-    ```
-    ## Warning: position_stack requires constant width: output may be incorrect
+      geom_histogram(binwidth = 1)
     ```
     
     ![plot of chunk unnamed-chunk-17](figure/unnamed-chunk-17-2.png) 
